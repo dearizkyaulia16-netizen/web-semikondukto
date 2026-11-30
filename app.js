@@ -7,6 +7,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
     let resistivityChart = null;
     let conductivityChart = null;
+    let animatedChart = null;
+    let animationTimer = null;
 
  // FITUR PENCARIAN TABEL
 const searchInput = document.getElementById("searchInput");
@@ -173,6 +175,99 @@ if (searchInput) {
                 options: options
             }
         );
+            // GRAFIK ANIMASI SEMILAB
+        const animatedCanvas = document.getElementById("animatedChart");
+
+        if (animatedCanvas) {
+            if (animatedChart) animatedChart.destroy();
+
+            animatedChart = new Chart(animatedCanvas, {
+                type: "line",
+                data: {
+                    labels: [],
+                    datasets: [{
+                        label: "Resistivitas (Ω cm)",
+                        data: [],
+                        borderColor: "#22d3ee",
+                        backgroundColor: "rgba(34, 211, 238, 0.15)",
+                        fill: true,
+                        tension: 0.35,
+                        pointRadius: 3
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    animation: false,
+                    scales: {
+                        x: {
+                            title: {
+                                display: true,
+                                text: "Temperatur (°C)",
+                                color: "#94a3b8"
+                            },
+                            ticks: { color: "#94a3b8" }
+                        },
+                        y: {
+                            title: {
+                                display: true,
+                                text: "Resistivitas (Ω cm)",
+                                color: "#94a3b8"
+                            },
+                            ticks: { color: "#94a3b8" }
+                        }
+                    }
+                }
+            });
+
+            let currentPoint = 0;
+
+            function showNextPoint() {
+                if (currentPoint >= temperatures.length) {
+                    clearInterval(animationTimer);
+                    animationTimer = null;
+                    return;
+                }
+
+                animatedChart.data.labels.push(temperatures[currentPoint]);
+                animatedChart.data.datasets[0].data.push(resistivities[currentPoint]);
+
+                animatedChart.update("none");
+
+                const info = document.getElementById("animationInfo");
+                if (info) {
+                    info.textContent =
+                        "Temperatur: " + temperatures[currentPoint] +
+                        " °C | Resistivitas: " + resistivities[currentPoint] +
+                        " Ω·cm";
+                }
+
+                currentPoint++;
+            }
+
+            document.getElementById("playAnimation").onclick = function () {
+                if (animationTimer || currentPoint >= temperatures.length) return;
+                animationTimer = setInterval(showNextPoint, 500);
+            };
+
+            document.getElementById("pauseAnimation").onclick = function () {
+                clearInterval(animationTimer);
+                animationTimer = null;
+            };
+
+            document.getElementById("resetAnimation").onclick = function () {
+                clearInterval(animationTimer);
+                animationTimer = null;
+                currentPoint = 0;
+
+                animatedChart.data.labels = [];
+                animatedChart.data.datasets[0].data = [];
+                animatedChart.update();
+
+                document.getElementById("animationInfo").textContent =
+                    "Temperatur: -- °C | Resistivitas: -- Ω·cm";
+            };
+        } 
     }
 
     // PROSES ANALISIS DATA
