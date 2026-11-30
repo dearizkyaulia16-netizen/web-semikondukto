@@ -354,8 +354,10 @@ if (animatedCanvas && conductivityCanvas && temperatureCanvas) {
                         Resistivitas_Ohm_cm: resistivity,
                         Resistivitas_Ohm_m: resistivityOhmM,
                         Konduktivitas_S_m: 1 / resistivityOhmM
-                    };
+                 };
                 });
+
+                console.log("HASIL DATA:", data);
 
                 if (data.length === 0) {
                     throw new Error("Dataset tidak memiliki data.");
