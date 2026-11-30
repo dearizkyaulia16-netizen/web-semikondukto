@@ -227,12 +227,10 @@ if (searchInput) {
                 updateTable(data);
                 updateCharts(data);
 
-        // Otomatis buka Wave Laboratory
-const waveWindow = document.getElementById("window-grafik");
-
-if (waveWindow) {
-    openWindow(waveWindow);
-}
+        /// Otomatis buka Wave Laboratory
+        if (typeof window.openSemilabWindow === "function") {
+        window.openSemilabWindow("window-grafik");
+        }
 
                 document.getElementById("analysisStatus").textContent =
                     "✓ Dataset berhasil dianalisis.";
