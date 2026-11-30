@@ -245,6 +245,7 @@ if (searchInput) {
                 currentPoint++;
             }
 
+            console.log("TOMBOL PLAY BERHASIL TERHUBUNG");
             document.getElementById("playAnimation").onclick = function () {
                 if (animationTimer || currentPoint >= temperatures.length) return;
                 animationTimer = setInterval(showNextPoint, 500);
