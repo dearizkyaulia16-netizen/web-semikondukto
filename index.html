@@ -595,7 +595,25 @@ body {
 
 .window-controls {
     display: flex;
-    gap: 3px;
+    align-items: center;
+    gap: 5px;
+}
+
+.window-controls button {
+    width: 23px;
+    height: 23px;
+    border: 1px solid #67e8f9;
+    border-radius: 4px;
+    background: #075985;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.window-controls button:hover {
+    background: #0891b2;
+    box-shadow: 0 0 10px #22d3ee;
 }
 
 .window-controls button {
@@ -614,13 +632,15 @@ body {
 }
 
 .window-content {
-    padding: 18px;
+    padding: 24px;
     overflow: auto;
     color: #e0f7ff;
     background:
-        radial-gradient(circle at top right, rgba(0, 180, 255, 0.10), transparent 40%),
-        #08172a;
+        radial-gradient(circle at top right, rgba(0, 210, 255, 0.13), transparent 45%),
+        linear-gradient(145deg, #08172a, #0b2038);
     border-top: 1px solid #164e70;
+    line-height: 1.7;
+    scrollbar-color: #087ca7 #08172a;
 }
 
 .app-window.maximized {
@@ -779,6 +799,34 @@ body {
         font-size: 10px;
         padding: 5px !important;
     }
+}
+
+.window-content h1 {
+    color: #67e8f9;
+    font-size: 27px;
+    margin-bottom: 15px;
+    text-shadow: 0 0 12px rgba(34, 211, 238, 0.4);
+}
+.window-content h2 {
+    color: #38bdf8;
+    font-size: 21px;
+    margin: 20px 0 12px;
+}
+
+.window-content h3 {
+    color: #7dd3fc;
+    margin: 15px 0 10px;
+}
+
+.window-content p {
+    color: #cbd5e1;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 14px;
+}
+
+.window-content strong {
+    color: #67e8f9;
 }
                  
 /* SEMILAB ANIMATED BACKGROUND */
