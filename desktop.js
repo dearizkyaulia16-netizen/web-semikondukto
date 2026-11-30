@@ -182,7 +182,7 @@ windowBox.hidden = false;
 
 // Penghubung navigasi dari app.js
 window.openSemilabWindow = function (windowId) {
-    const target = document.getElementById(windowId);
+    const target = document.getElementById("window-" + windowId);
 
     if (target) {
         openWindow(target);
