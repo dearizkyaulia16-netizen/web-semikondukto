@@ -247,6 +247,8 @@ if (searchInput) {
 
             console.log("TOMBOL PLAY BERHASIL TERHUBUNG");
             document.getElementById("playAnimation").onclick = function () {
+            console.log("PLAY DIKLIK");
+                
                 if (animationTimer || currentPoint >= temperatures.length) return;
                 animationTimer = setInterval(showNextPoint, 500);
             };
