@@ -108,8 +108,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
         // Minimize
         titlebar.querySelector(".minimize").addEventListener("click", function () {
-            windowBox.style.display = "none";
-        });
+    windowBox.classList.remove("active");
+});
 
         // Maximize
         titlebar.querySelector(".maximize").addEventListener("click", function () {
@@ -117,8 +117,8 @@ document.addEventListener("DOMContentLoaded", function () {
         });
 
         // Close
-        titlebar.querySelector(".close").addEventListener("click", function () {
-            windowBox.style.display = "none";
+       titlebar.querySelector(".close").addEventListener("click", function () {
+        windowBox.classList.remove("active");
         });
 
         // Drag window
@@ -161,17 +161,20 @@ document.addEventListener("DOMContentLoaded", function () {
         startMenu.appendChild(menuItem);
 
         // Hanya jendela Home yang dibuka pertama kali
-        windowBox.hidden = app.id !== "home";
+       windowBox.classList.toggle("active", app.id === "home");
+windowBox.hidden = false;
     });
 
     function openWindow(windowBox) {
 
     document.querySelectorAll(".app-window").forEach(function (win) {
-        win.hidden = true;
+        win.classList.remove("active");
+        win.hidden = false;
         win.style.removeProperty("display");
         win.classList.remove("maximized");
     });
 
+    windowBox.classList.add("active");
     windowBox.hidden = false;
     windowBox.style.removeProperty("display");
     windowBox.style.zIndex = 1000;
