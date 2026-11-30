@@ -325,6 +325,7 @@ function updateCharts(data) {
 
                 if (file.name.toLowerCase().endsWith(".csv")) {
                     rawData = await readCSV(file);
+                    alert(JSON.stringify(rawData.slice(0, 3)));
                 } else if (file.name.toLowerCase().endsWith(".xlsx")) {
                     rawData = await readExcel(file);
                 } else {
