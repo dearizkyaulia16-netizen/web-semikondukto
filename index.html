@@ -768,11 +768,109 @@ body::after {
     to {
         background-position: 0 -300px, 50px -220px, 100px -400px;
     }
-}   
+}  
+
+/* ANIMASI ATOM SILIKON */
+.atom-background {
+    position: fixed;
+    width: 220px;
+    height: 220px;
+    top: 25%;
+    right: 8%;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.65;
+}
+
+.atom {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    animation: atomFloat 6s ease-in-out infinite;
+}
+
+.nucleus {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #00d9ff;
+    color: #061426;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    box-shadow: 0 0 25px #00d9ff;
+}
+
+.orbit {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 190px;
+    height: 75px;
+    border: 1px solid rgba(0, 217, 255, 0.7);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.orbit-one {
+    animation: orbitSpin 5s linear infinite;
+}
+
+.orbit-two {
+    transform: translate(-50%, -50%) rotate(60deg);
+    animation: orbitSpin 7s linear infinite;
+}
+
+.orbit-three {
+    transform: translate(-50%, -50%) rotate(-60deg);
+    animation: orbitSpin 9s linear infinite;
+}
+
+.electron {
+    position: absolute;
+    top: -5px;
+    left: 50%;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #7df9ff;
+    box-shadow: 0 0 15px #00d9ff;
+}
+
+@keyframes orbitSpin {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+@keyframes atomFloat {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -15px; }
+}
 </style>
 </head>
 
 <body>
+
+<!-- ANIMASI ATOM SEMIKONDUKTOR -->
+<div class="atom-background" aria-hidden="true">
+    <div class="atom">
+        <div class="orbit orbit-one">
+            <span class="electron"></span>
+        </div>
+        <div class="orbit orbit-two">
+            <span class="electron"></span>
+        </div>
+        <div class="orbit orbit-three">
+            <span class="electron"></span>
+        </div>
+        <div class="nucleus">Si</div>
+    </div>
+</div>
 
 <aside class="sidebar">
     <div class="logo">⚛ <span>SEMI</span>LAB</div>
