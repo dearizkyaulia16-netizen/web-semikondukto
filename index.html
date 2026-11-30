@@ -530,6 +530,15 @@ body {
     overflow: hidden;
 }
 
+@media (max-width: 600px) {
+    .app-window {
+        left: 10px !important;
+        top: 70px !important;
+        width: calc(100% - 20px) !important;
+        max-height: 75vh;
+    }
+}
+
 .app-window:not(.active) {
     display: none !important;
 }
