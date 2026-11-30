@@ -1169,6 +1169,26 @@ body::after {
             </div>
         </div>
 
+        <div class="card">
+    <h2>⚛️ Silicon Dynamic Visualization</h2>
+
+    <p>Visualisasi perubahan resistivitas terhadap temperatur secara real-time.</p>
+
+    <div class="chart-container">
+        <canvas id="animatedChart"></canvas>
+    </div>
+
+    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:15px;">
+        <button id="playAnimation">▶ Play</button>
+        <button id="pauseAnimation">⏸ Pause</button>
+        <button id="resetAnimation">↻ Reset</button>
+    </div>
+
+    <p id="animationInfo" style="margin-top:12px;">
+        Temperatur: -- °C | Resistivitas: -- Ω·cm
+    </p>
+</div>
+
     </div>
 
     <!-- TABEL -->
