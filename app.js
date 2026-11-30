@@ -175,103 +175,141 @@ if (searchInput) {
                 options: options
             }
         );
-            // GRAFIK ANIMASI SEMILAB
-        const animatedCanvas = document.getElementById("animatedChart");
+            
+// GRAFIK ANIMASI SEMILAB
+const animatedCanvas = document.getElementById("animatedChart");
+const conductivityCanvas = document.getElementById("animatedConductivityChart");
+const temperatureCanvas = document.getElementById("animatedTemperatureChart");
 
-        if (animatedCanvas) {
-            if (animatedChart) animatedChart.destroy();
+if (animatedChart) animatedChart.destroy();
 
-            animatedChart = new Chart(animatedCanvas, {
-                type: "line",
-                data: {
-                    labels: [],
-                    datasets: [{
-                        label: "Resistivitas (Ω cm)",
-                        data: [],
-                        borderColor: "#22d3ee",
-                        backgroundColor: "rgba(34, 211, 238, 0.15)",
-                        fill: true,
-                        tension: 0.35,
-                        pointRadius: 3
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    animation: false,
-                    scales: {
-                        x: {
-                            title: {
-                                display: true,
-                                text: "Temperatur (°C)",
-                                color: "#94a3b8"
-                            },
-                            ticks: { color: "#94a3b8" }
+if (animatedCanvas && conductivityCanvas && temperatureCanvas) {
+    let currentPoint = 0;
+
+    const createAnimatedChart = (canvas, label, color, yTitle) => {
+        return new Chart(canvas, {
+            type: "line",
+            data: {
+                labels: [],
+                datasets: [{
+                    label: label,
+                    data: [],
+                    borderColor: color,
+                    backgroundColor: color + "22",
+                    fill: true,
+                    tension: 0.35,
+                    pointRadius: 3
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                animation: false,
+                scales: {
+                    x: {
+                        title: {
+                            display: true,
+                            text: "Temperatur (°C)",
+                            color: "#94a3b8"
                         },
-                        y: {
-                            title: {
-                                display: true,
-                                text: "Resistivitas (Ω cm)",
-                                color: "#94a3b8"
-                            },
-                            ticks: { color: "#94a3b8" }
-                        }
+                        ticks: { color: "#94a3b8" }
+                    },
+                    y: {
+                        title: {
+                            display: true,
+                            text: yTitle,
+                            color: "#94a3b8"
+                        },
+                        ticks: { color: "#94a3b8" }
                     }
                 }
+            }
+        });
+    };
+
+    animatedChart = createAnimatedChart(
+        animatedCanvas,
+        "Resistivitas (Ω·cm)",
+        "#22d3ee",
+        "Resistivitas (Ω·cm)"
+    );
+
+    const conductivityAnimatedChart = createAnimatedChart(
+        conductivityCanvas,
+        "Konduktivitas (S/m)",
+        "#4ade80",
+        "Konduktivitas (S/m)"
+    );
+
+    const temperatureAnimatedChart = createAnimatedChart(
+        temperatureCanvas,
+        "Temperatur (°C)",
+        "#facc15",
+        "Temperatur (°C)"
+    );
+
+    function showNextPoint() {
+        if (currentPoint >= temperatures.length) {
+            clearInterval(animationTimer);
+            animationTimer = null;
+            return;
+        }
+
+        const temp = temperatures[currentPoint];
+        const resist = resistivities[currentPoint];
+        const conduct = conductivities[currentPoint];
+
+        animatedChart.data.labels.push(temp);
+        animatedChart.data.datasets[0].data.push(resist);
+        animatedChart.update("none");
+
+        conductivityAnimatedChart.data.labels.push(temp);
+        conductivityAnimatedChart.data.datasets[0].data.push(conduct);
+        conductivityAnimatedChart.update("none");
+
+        temperatureAnimatedChart.data.labels.push(temp);
+        temperatureAnimatedChart.data.datasets[0].data.push(temp);
+        temperatureAnimatedChart.update("none");
+
+        const info = document.getElementById("animationInfo");
+        if (info) {
+            info.textContent =
+                "Temperatur: " + temp +
+                " °C | Resistivitas: " + resist +
+                " Ω·cm | Konduktivitas: " + conduct +
+                " S/m";
+        }
+
+        currentPoint++;
+    }
+
+    document.getElementById("playAnimation").onclick = function () {
+        if (animationTimer || currentPoint >= temperatures.length) return;
+        animationTimer = setInterval(showNextPoint, 500);
+    };
+
+    document.getElementById("pauseAnimation").onclick = function () {
+        clearInterval(animationTimer);
+        animationTimer = null;
+    };
+
+    document.getElementById("resetAnimation").onclick = function () {
+        clearInterval(animationTimer);
+        animationTimer = null;
+        currentPoint = 0;
+
+        [animatedChart, conductivityAnimatedChart, temperatureAnimatedChart]
+            .forEach(chart => {
+                chart.data.labels = [];
+                chart.data.datasets[0].data = [];
+                chart.update();
             });
 
-            let currentPoint = 0;
+        document.getElementById("animationInfo").textContent =
+            "Temperatur: -- °C | Resistivitas: -- Ω·cm | Konduktivitas: -- S/m";
+    };
+}
 
-            function showNextPoint() {
-                if (currentPoint >= temperatures.length) {
-                    clearInterval(animationTimer);
-                    animationTimer = null;
-                    return;
-                }
-
-                animatedChart.data.labels.push(temperatures[currentPoint]);
-                animatedChart.data.datasets[0].data.push(resistivities[currentPoint]);
-
-                animatedChart.update("none");
-
-                const info = document.getElementById("animationInfo");
-                if (info) {
-                    info.textContent =
-                        "Temperatur: " + temperatures[currentPoint] +
-                        " °C | Resistivitas: " + resistivities[currentPoint] +
-                        " Ω·cm";
-                }
-
-                currentPoint++;
-            }
-
-            console.log("TOMBOL PLAY BERHASIL TERHUBUNG");
-            document.getElementById("playAnimation").onclick = function () {
-            console.log("PLAY DIKLIK");
-                
-                if (animationTimer || currentPoint >= temperatures.length) return;
-                animationTimer = setInterval(showNextPoint, 500);
-            };
-
-            document.getElementById("pauseAnimation").onclick = function () {
-                clearInterval(animationTimer);
-                animationTimer = null;
-            };
-
-            document.getElementById("resetAnimation").onclick = function () {
-                clearInterval(animationTimer);
-                animationTimer = null;
-                currentPoint = 0;
-
-                animatedChart.data.labels = [];
-                animatedChart.data.datasets[0].data = [];
-                animatedChart.update();
-
-                document.getElementById("animationInfo").textContent =
-                    "Temperatur: -- °C | Resistivitas: -- Ω·cm";
-            };
-        } 
-    }
 
     // PROSES ANALISIS DATA
     if (form) {
