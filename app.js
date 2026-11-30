@@ -368,7 +368,9 @@ function updateCharts(data) {
 
                 updateStatistics(data);
                 updateTable(data);
+                alert("DATA BERHASIL DIPROSES");
                 updateCharts(data);
+                alert("GRAFIK SELESAI DIBUAT");
 
         /// Otomatis buka Wave Laboratory
         if (typeof window.openSemilabWindow === "function") {
