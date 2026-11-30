@@ -61,7 +61,7 @@ document.addEventListener("DOMContentLoaded", function () {
         windowBox.className = "app-window";
         windowBox.id = "window-" + app.id;
 
-        windowBox.style.left = "250px";
+        windowBox.style.left = "350px";
         windowBox.style.top = "45px";
         windowBox.style.zIndex = 10 + index;
 
