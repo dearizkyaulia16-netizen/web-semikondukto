@@ -179,6 +179,8 @@ windowBox.hidden = false;
     windowBox.style.removeProperty("display");
     windowBox.style.zIndex = 1000;
 }
+
+// Penghubung navigasi dari app.js
 window.openSemilabWindow = function (windowId) {
     const target = document.getElementById(windowId);
 
