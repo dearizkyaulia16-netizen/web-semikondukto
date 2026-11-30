@@ -61,8 +61,8 @@ document.addEventListener("DOMContentLoaded", function () {
         windowBox.className = "app-window";
         windowBox.id = "window-" + app.id;
 
-        windowBox.style.left = (180 + (index % 3) * 35) + "px";
-        windowBox.style.top = (45 + (index % 3) * 30) + "px";
+        windowBox.style.left = "250px";
+        windowBox.style.top = "45px";
         windowBox.style.zIndex = 10 + index;
 
         const titlebar = document.createElement("div");
