@@ -520,8 +520,12 @@ body {
 
 /* JENDELA APLIKASI */
 .app-window {
-.app-window[hidden] {
+.app-window:not(.active) {
     display: none !important;
+}
+
+.app-window.active {
+    display: flex !important;
 }
     position: absolute;
     width: min(720px, calc(100% - 40px));
