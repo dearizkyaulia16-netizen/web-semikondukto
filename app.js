@@ -121,7 +121,6 @@ function updateCharts(data) {
         "chartConductivity",
         "animatedChart",
         "animatedConductivityChart",
-        "animatedTemperatureChart"
     ];
 
     canvasIds.forEach(id => {
@@ -241,8 +240,6 @@ function updateCharts(data) {
         "#4ade80",
         "Konduktivitas (S/m)"
     );
-
-    const temperatureAnimatedChart = createAnimatedChart(
         "animatedTemperatureChart",
         "Temperatur (°C)",
         "#facc15",
@@ -267,10 +264,6 @@ function updateCharts(data) {
         conductivityAnimatedChart.data.labels.push(temp);
         conductivityAnimatedChart.data.datasets[0].data.push(conduct);
         conductivityAnimatedChart.update("none");
-
-        temperatureAnimatedChart.data.labels.push(temp);
-        temperatureAnimatedChart.data.datasets[0].data.push(temp);
-        temperatureAnimatedChart.update("none");
 
         const info = document.getElementById("animationInfo");
         if (info) {
@@ -302,7 +295,6 @@ function updateCharts(data) {
         [
             animatedChart,
             conductivityAnimatedChart,
-            temperatureAnimatedChart
         ].forEach(chart => {
             chart.data.labels = [];
             chart.data.datasets[0].data = [];
