@@ -176,6 +176,16 @@ document.addEventListener("DOMContentLoaded", function () {
     windowBox.style.removeProperty("display");
     windowBox.style.zIndex = 1000;
 }
+// Tombol Mulai Analisis
+const startAnalysisButton = document.getElementById("startAnalysisButton");
+const analyzerWindow = document.getElementById("window-upload");
+
+if (startAnalysisButton && analyzerWindow) {
+    startAnalysisButton.addEventListener("click", function (event) {
+        event.preventDefault();
+        openWindow(analyzerWindow);
+    });
+}
 
     startButton.addEventListener("click", function () {
         startMenu.classList.toggle("show");
