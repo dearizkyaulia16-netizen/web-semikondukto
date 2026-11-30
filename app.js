@@ -227,6 +227,13 @@ if (searchInput) {
                 updateTable(data);
                 updateCharts(data);
 
+        // Otomatis buka Wave Laboratory
+const waveWindow = document.getElementById("window-grafik");
+
+if (waveWindow) {
+    openWindow(waveWindow);
+}
+
                 document.getElementById("analysisStatus").textContent =
                     "✓ Dataset berhasil dianalisis.";
 
