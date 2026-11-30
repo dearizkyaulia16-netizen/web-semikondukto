@@ -520,6 +520,9 @@ body {
 
 /* JENDELA APLIKASI */
 .app-window {
+.app-window[hidden] {
+    display: none !important;
+}
     position: absolute;
     width: min(720px, calc(100% - 40px));
     max-height: 75vh;
