@@ -179,6 +179,13 @@ windowBox.hidden = false;
     windowBox.style.removeProperty("display");
     windowBox.style.zIndex = 1000;
 }
+window.openSemilabWindow = function (windowId) {
+    const target = document.getElementById(windowId);
+
+    if (target) {
+        openWindow(target);
+    }
+};
 // Tombol Mulai Analisis
 const startAnalysisButton = document.getElementById("startAnalysisButton");
 const analyzerWindow = document.getElementById("window-upload");
