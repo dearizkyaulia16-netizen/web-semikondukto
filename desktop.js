@@ -161,19 +161,19 @@ document.addEventListener("DOMContentLoaded", function () {
         startMenu.appendChild(menuItem);
 
         // Hanya jendela Home yang dibuka pertama kali
-        if (app.id !== "home") {
-            windowBox.style.display = "none";
-        }
+        windowBox.hidden = app.id !== "home";
     });
 
     function openWindow(windowBox) {
 
     document.querySelectorAll(".app-window").forEach(function (win) {
-        win.style.setProperty("display", "none", "important");
+        win.hidden = true;
+        win.style.removeProperty("display");
+        win.classList.remove("maximized");
     });
 
-    windowBox.classList.remove("maximized");
-    windowBox.style.setProperty("display", "flex", "important");
+    windowBox.hidden = false;
+    windowBox.style.removeProperty("display");
     windowBox.style.zIndex = 1000;
 }
 
