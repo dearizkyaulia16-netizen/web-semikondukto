@@ -851,6 +851,38 @@ body::after {
     0%, 100% { translate: 0 0; }
     50% { translate: 0 -15px; }
 }
+
+/* ANIMASI JALUR SIRKUIT */
+.circuit-background {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.35;
+
+    background-image:
+        radial-gradient(circle, #00e5ff 3px, transparent 4px),
+        linear-gradient(90deg, transparent 48%, #087da5 49%, #087da5 50%, transparent 51%),
+        linear-gradient(0deg, transparent 48%, #087da5 49%, #087da5 50%, transparent 51%);
+
+    background-size:
+        180px 150px,
+        180px 150px,
+        180px 150px;
+
+    background-position: 20px 30px, 20px 30px, 20px 30px;
+
+    animation: circuitMove 12s linear infinite;
+}
+
+@keyframes circuitMove {
+    from {
+        background-position: 20px 30px, 20px 30px, 20px 30px;
+    }
+    to {
+        background-position: 200px 180px, 200px 180px, 200px 180px;
+    }
+}
 </style>
 </head>
 
@@ -873,6 +905,7 @@ body::after {
 </div>
 
 <aside class="sidebar">
+<div class="circuit-background" aria-hidden="true"></div>
     <div class="logo">⚛ <span>SEMI</span>LAB</div>
 
     <div class="menu-title">MAIN MENU</div>
