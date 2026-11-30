@@ -111,7 +111,8 @@ if (searchInput) {
         const temperatures = data.map(row => row.Temperatur_C);
         const resistivities = data.map(row => row.Resistivitas_Ohm_cm);
         const conductivities = data.map(row => row.Konduktivitas_S_m);
-        console.log("DATA KONDUKTIVITAS:", conductivities);
+        console.log("DATA PERTAMA:", data[0]);
+        console.log("NAMA KOLOM:", Object.keys(data[0]));
 
         if (resistivityChart) resistivityChart.destroy();
         if (conductivityChart) conductivityChart.destroy();
