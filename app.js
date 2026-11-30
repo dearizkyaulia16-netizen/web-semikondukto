@@ -108,6 +108,7 @@ if (searchInput) {
 
     // MENAMPILKAN GRAFIK
 function updateCharts(data) {
+    console.log("UPDATE CHARTS DIPANGGIL", data);
     const temperatures = data.map(row => row.Temperatur_C);
     const resistivities = data.map(row => row.Resistivitas_Ohm_cm);
     const conductivities = data.map(row => row.Konduktivitas_S_m);
