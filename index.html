@@ -520,6 +520,17 @@ body {
 
 /* JENDELA APLIKASI */
 .app-window {
+    position: absolute;
+    width: min(720px, calc(100% - 40px));
+    max-height: 75vh;
+    display: flex;
+    flex-direction: column;
+    background: #c0c0c0;
+    border: 3px outset #eeeeee;
+    box-shadow: 5px 5px 0 rgba(0,0,0,.3);
+    overflow: hidden;
+}
+
 .app-window:not(.active) {
     display: none !important;
 }
