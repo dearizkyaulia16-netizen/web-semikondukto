@@ -240,11 +240,6 @@ function updateCharts(data) {
         "#4ade80",
         "Konduktivitas (S/m)"
     );
-        "animatedTemperatureChart",
-        "Temperatur (°C)",
-        "#facc15",
-        "Temperatur (°C)"
-    );
 
     function showNextPoint() {
         if (currentPoint >= temperatures.length) {
@@ -325,7 +320,6 @@ function updateCharts(data) {
 
                 if (file.name.toLowerCase().endsWith(".csv")) {
                     rawData = await readCSV(file);
-                    alert(JSON.stringify(rawData.slice(0, 3)));
                 } else if (file.name.toLowerCase().endsWith(".xlsx")) {
                     rawData = await readExcel(file);
                 } else {
