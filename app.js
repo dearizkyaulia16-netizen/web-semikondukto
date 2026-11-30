@@ -356,6 +356,7 @@ function updateCharts(data) {
                 updateStatistics(data);
                 updateTable(data);
                 updateCharts(data);
+                window.openSemilabWindow("grafik");
 
         /// Otomatis buka Wave Laboratory
 
