@@ -160,8 +160,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
         startMenu.appendChild(menuItem);
 
-        // Hanya jendela Home yang dibuka pertama kali
-       windowBox.classList.toggle("active", app.id === "home");
+        // Physics Library dibuka pertama kali
+windowBox.classList.toggle("active", app.id === "learning");
 windowBox.hidden = false;
     });
 
