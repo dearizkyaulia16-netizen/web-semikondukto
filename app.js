@@ -3,7 +3,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const form = document.getElementById("uploadForm");
     const fileInput = document.getElementById("datasetFile");
-    const tableBody = document.querySelector("#dataTable tbody");
+    const tableBody = document.getElementById("dataTableBody");
 
     let resistivityChart = null;
     let conductivityChart = null;
