@@ -55,6 +55,7 @@ document.addEventListener("DOMContentLoaded", function () {
     apps.forEach(function (app, index) {
 
         const content = document.getElementById(app.id);
+        console.log("APP:", app.id, "CONTENT:", content);
         if (!content) return;
 
         const windowBox = document.createElement("div");
