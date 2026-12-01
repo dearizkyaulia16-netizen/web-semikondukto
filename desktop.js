@@ -99,8 +99,9 @@ if (app.id === "learning") {
         windowBox.className = "app-window";
         windowBox.id = "window-" + app.id;
 
-        windowBox.style.left = "350px";
-        windowBox.style.top = "45px";
+        windowBox.style.left = "50%";
+        windowBox.style.top = "50%";
+        windowBox.style.transform = "translate(-50%, -50%)";
         windowBox.style.zIndex = 10 + index;
 
         const titlebar = document.createElement("div");
@@ -176,15 +177,35 @@ if (app.id === "learning") {
             titlebar.setPointerCapture(event.pointerId);
         });
 
-        titlebar.addEventListener("pointermove", function (event) {
-            if (!dragging) return;
+        titlebar.addEventListener("pointerdown", function (event) {
+    if (event.target.closest("button")) return;
+    if (windowBox.classList.contains("maximized")) return;
 
-            windowBox.style.left = (event.clientX - offsetX) + "px";
-            windowBox.style.top = Math.max(0, event.clientY - offsetY) + "px";
-        });
+    dragging = true;
 
-        titlebar.addEventListener("pointerup", function () {
-            dragging = false;
+    const rect = windowBox.getBoundingClientRect();
+
+    windowBox.style.transform = "none";
+    windowBox.style.left = rect.left + "px";
+    windowBox.style.top = rect.top + "px";
+
+    offsetX = event.clientX - rect.left;
+    offsetY = event.clientY - rect.top;
+
+    windowBox.style.zIndex = 1000;
+    titlebar.setPointerCapture(event.pointerId);
+});
+
+titlebar.addEventListener("pointermove", function (event) {
+    if (!dragging) return;
+
+    windowBox.style.left = (event.clientX - offsetX) + "px";
+    windowBox.style.top = Math.max(0, event.clientY - offsetY) + "px";
+});
+
+titlebar.addEventListener("pointerup", function () {
+    dragging = false;
+});
         });
 
         // Menu Start
