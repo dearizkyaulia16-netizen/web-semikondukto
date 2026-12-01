@@ -211,7 +211,6 @@ titlebar.addEventListener("pointermove", function (event) {
 titlebar.addEventListener("pointerup", function () {
     dragging = false;
 });
-        });
 
         // Menu Start
         const menuItem = document.createElement("button");
