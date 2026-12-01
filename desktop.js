@@ -10,12 +10,12 @@ document.addEventListener("DOMContentLoaded", function () {
     if (sidebar) sidebar.style.display = "none";
 
     // Daftar aplikasi
-    const apps = [
+const apps = [
+    { id: "learning", title: "Physics Library", icon: "🔬" },
     { id: "home", title: "Silicon Universe", icon: "⚛️" },
     { id: "upload", title: "Electric Analyzer", icon: "⚡" },
     { id: "grafik", title: "Wave Laboratory", icon: "〰️" },
     { id: "tabel", title: "Material Database", icon: "🧪" },
-    { id: "learning", title: "Physics Library", icon: "🔬" },
     { id: "documentation", title: "System Blueprint", icon: "💠" }
 ];
 
