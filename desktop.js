@@ -227,7 +227,20 @@ titlebar.addEventListener("pointerup", function () {
         // Physics Library dibuka pertama kali
 windowBox.classList.toggle("active", app.id === "learning");
 windowBox.hidden = false;
+       });
+
+    // PENGATURAN TAMPILAN AWAL
+    document.querySelectorAll(".app-window").forEach(win => {
+        win.classList.remove("active");
+        win.hidden = true;
     });
+
+    const learningPage = document.getElementById("learning");
+
+    if (learningPage) {
+        learningPage.hidden = false;
+        learningPage.style.setProperty("display", "block", "important");
+    }
 
     function openWindow(windowBox) {
 
