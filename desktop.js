@@ -97,9 +97,9 @@ if (app.id === "learning") {
         startMenu.appendChild(menuItem);
 
     showLearning();
+    main.scrollTop = 0;
     return;
-}
-
+    }
         const windowBox = document.createElement("div");
         windowBox.className = "app-window";
         windowBox.id = "window-" + app.id;
