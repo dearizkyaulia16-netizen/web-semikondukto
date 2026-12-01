@@ -88,8 +88,9 @@ if (app.id === "learning") {
         showLearning();
         startMenu.classList.remove("show");
     });
-    startMenu.appendChild(menuItem);
+        startMenu.appendChild(menuItem);
 
+    showLearning();
     return;
 }
 
