@@ -58,6 +58,41 @@ document.addEventListener("DOMContentLoaded", function () {
         console.log("APP:", app.id, "CONTENT:", content);
         if (!content) return;
 
+    // Physics Library ditampilkan langsung di desktop
+if (app.id === "learning") {
+    content.classList.add("desktop-learning");
+    main.appendChild(content);
+
+    function showLearning() {
+        document.querySelectorAll(".app-window").forEach(win => {
+            win.classList.remove("active");
+        });
+        content.style.display = "block";
+    }
+
+    const icon = document.createElement("button");
+    icon.className = "desktop-icon";
+    icon.innerHTML = `<span>${app.icon}</span><small>${app.title}</small>`;
+    icon.addEventListener("click", showLearning);
+    desktopIcons.appendChild(icon);
+
+    const taskButton = document.createElement("button");
+    taskButton.textContent = app.icon + " " + app.title;
+    taskButton.className = "taskbar-app";
+    taskButton.addEventListener("click", showLearning);
+    taskbarApps.appendChild(taskButton);
+
+    const menuItem = document.createElement("button");
+    menuItem.textContent = app.icon + " " + app.title;
+    menuItem.addEventListener("click", function () {
+        showLearning();
+        startMenu.classList.remove("show");
+    });
+    startMenu.appendChild(menuItem);
+
+    return;
+}
+
         const windowBox = document.createElement("div");
         windowBox.className = "app-window";
         windowBox.id = "window-" + app.id;
