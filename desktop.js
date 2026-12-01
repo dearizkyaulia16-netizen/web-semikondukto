@@ -64,11 +64,16 @@ if (app.id === "learning") {
     main.appendChild(content);
 
     function showLearning() {
-        document.querySelectorAll(".app-window").forEach(win => {
-            win.classList.remove("active");
-        });
-        content.style.display = "block";
-    }
+    document.querySelectorAll(".app-window").forEach(win => {
+        win.classList.remove("active");
+    });
+
+    content.hidden = false;
+    content.style.setProperty("display", "block", "important");
+    content.style.visibility = "visible";
+    content.style.opacity = "1";
+    content.style.zIndex = "1";
+}
 
     const icon = document.createElement("button");
     icon.className = "desktop-icon";
