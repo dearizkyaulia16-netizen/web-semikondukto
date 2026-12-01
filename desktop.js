@@ -72,6 +72,7 @@ if (app.id === "learning") {
 
     const icon = document.createElement("button");
     icon.className = "desktop-icon";
+    icon.type = "button";
     icon.innerHTML = `<span>${app.icon}</span><small>${app.title}</small>`;
     icon.addEventListener("click", showLearning);
     desktopIcons.appendChild(icon);
