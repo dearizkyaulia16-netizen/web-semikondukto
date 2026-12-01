@@ -534,16 +534,14 @@ body {
 
 /* JENDELA APLIKASI */
 .app-window {
-    position: absolute;
-    width: min(850px, calc(100% - 40px));
-    max-height: 80vh;
+    position: fixed;
+    width: min(850px, calc(100vw - 40px));
+    max-height: calc(100vh - 90px);
     display: flex;
     flex-direction: column;
     background: #10243a;
     border: 2px solid #28c8e8;
-    box-shadow:
-        0 0 12px rgba(0, 210, 255, 0.35),
-        5px 5px 0 rgba(0, 0, 0, 0.35);
+    box-shadow: 0 0 12px rgba(0, 210, 255, 0.35);
     overflow: hidden;
 }
 
@@ -1024,10 +1022,11 @@ body::after {
 .desktop-learning {
     display: block;
     position: relative;
-    width: calc(100% - 220px);
-    min-height: calc(100vh - 90px);
-    margin-left: 200px;
-    padding: 35px;
+    width: 100% !important;
+    min-height: calc(100vh - 45px);
+    margin: 0 !important;
+    padding: 35px 50px;
+    box-sizing: border-box;
     background: #ffffff !important;
     color: #1e293b !important;
     border: none !important;
