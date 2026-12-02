@@ -14,7 +14,6 @@ document.addEventListener("DOMContentLoaded", function () {
         { id: "upload", title: "Electric Analyzer", icon: "⚡" },
         { id: "grafik", title: "Wave Laboratory", icon: "〰️" },
         { id: "tabel", title: "Material Database", icon: "🧪" },
-        { id: "documentation", title: "System Blueprint", icon: "💠" }
     ];
 
     main.classList.add("retro-desktop");
