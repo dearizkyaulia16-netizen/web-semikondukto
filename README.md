@@ -62,3 +62,38 @@ Proyek ini dikembangkan sebagai bagian dari tugas UAS kelompok pada bidang Fisik
 
 **Nama Proyek:** Web Semikondukto  
 **Nama Aplikasi:** Semiconductor Analyzer
+
+## Dokumentasi
+
+### 1. Flowchart Pembuatan Website
+
+```mermaid
+flowchart TD
+    A([MULAI]) --> B[Identifikasi Kebutuhan Website]
+    B --> C[Persiapan Dataset Semikonduktor]
+    C --> D[Perancangan Antarmuka Website]
+    D --> E[Pembuatan Struktur HTML dan Desain CSS]
+    E --> F[Pembuatan JavaScript untuk Analisis Data]
+    F --> G[Integrasi Grafik, Statistik, dan Tabel]
+    G --> H[Pengujian Fitur Website]
+    H --> I[Upload File ke Repository GitHub]
+    I --> J[Publikasi melalui GitHub Pages]
+    J --> K[Website Siap Digunakan]
+    K --> L([SELESAI])
+```
+
+### 2. Flowchart Alur Sistem
+
+```mermaid
+flowchart TD
+    A([MULAI]) --> B[Pengguna Membuka Website]
+    B --> C[Upload Dataset CSV atau Excel]
+    C --> D{Format dan Kolom Dataset Valid?}
+    D -- Tidak --> E[Tampilkan Pesan Error]
+    E --> C
+    D -- Ya --> F[Konversi Temperatur dan Resistivitas]
+    F --> G[Perhitungan Konduktivitas]
+    G --> H[Perhitungan Statistik Data]
+    H --> I[Menampilkan Grafik dan Tabel]
+    I --> J([SELESAI])
+```
