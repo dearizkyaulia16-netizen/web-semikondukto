@@ -62,7 +62,11 @@ Konduktivitas:
 - `dataset_silikon_p_type.csv` – Dataset analisis.
 
 ## Sumber Data
-Sumber dan referensi ilmiah dataset akan dicantumkan setelah proses verifikasi asal data selesai.
+
+1. Ioffe Institute. *NSM Archive: Silicon (Si), Band structure and carrier concentration.* [https://www.ioffe.ru/SVA/NSM/Semicond/Si/bandstr.html](https://www.ioffe.ru/SVA/NSM/Semicond/Si/bandstr.html)
+2. CERN. *General Characteristics of Silicon.* [https://ssd-rd.web.cern.ch/Data/Si-General.html](https://ssd-rd.web.cern.ch/Data/Si-General.html)
+3. BYU Cleanroom. *Semiconductor Constants.* [https://www.cleanroom.byu.edu/Semiconductor-Constants](https://www.cleanroom.byu.edu/Semiconductor-Constants)
+4. Pearson, G. L. & Bardeen, J. (1949). *Phys. Rev.* 75, 865.
 
 ## Pengembang
 Proyek ini dikembangkan sebagai bagian dari tugas UAS kelompok pada bidang Fisika.
