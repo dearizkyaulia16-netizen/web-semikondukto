@@ -1,4 +1,5 @@
-
-flask
+Flask
 openpyxl
-gunicorn
+numpy
+pandas
+matplotlib
