@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -10,129 +9,7 @@
 <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 
-
 <style>
-/* =====================================
-   SEMI LAB - WHITE THEME
-===================================== */
-
-/* Latar belakang utama */
-body {
-    background: #f4f7fb !important;
-    color: #1e293b !important;
-}
-
-/* Sidebar */
-.sidebar {
-    background: #ffffff !important;
-    border-right: 1px solid #dbe3ed !important;
-    color: #1e293b !important;
-}
-
-.sidebar * {
-    color: #334155;
-}
-
-.sidebar .active,
-.sidebar .menu:hover {
-    background: #eaf2fa !important;
-    color: #0369a1 !important;
-}
-
-/* Area utama */
-.main,
-main {
-    background: #f4f7fb !important;
-    color: #1e293b !important;
-}
-
-/* Judul dan teks */
-h1, h2, h3, h4 {
-    color: #1e293b !important;
-}
-
-p, label, small, span {
-    color: #475569;
-}
-
-/* Kartu */
-.card,
-.stat-card,
-.window,
-.panel {
-    background: #ffffff !important;
-    color: #1e293b !important;
-    border: 1px solid #dbe3ed !important;
-    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.06) !important;
-}
-
-/* Form dan upload */
-input,
-select,
-textarea {
-    background: #ffffff !important;
-    color: #1e293b !important;
-    border: 1px solid #cbd5e1 !important;
-}
-
-input::placeholder,
-textarea::placeholder {
-    color: #94a3b8 !important;
-}
-
-/* Tombol */
-button {
-    background: #0369a1 !important;
-    color: #ffffff !important;
-    border-color: #0369a1 !important;
-}
-
-button:hover {
-    background: #075985 !important;
-}
-
-/* Tabel */
-table {
-    background: #ffffff !important;
-    color: #334155 !important;
-    border-collapse: collapse;
-}
-
-th {
-    background: #eaf2fa !important;
-    color: #075985 !important;
-}
-
-td {
-    background: #ffffff !important;
-    color: #334155 !important;
-    border-bottom: 1px solid #e2e8f0 !important;
-}
-
-tr:hover td {
-    background: #f1f5f9 !important;
-}
-
-/* Area grafik */
-canvas {
-    background: #ffffff !important;
-}
-
-/* Garis pemisah */
-hr {
-    border-color: #dbe3ed !important;
-}
-
-/* Link */
-a {
-    color: #0369a1 !important;
-}
-
-/* Footer */
-footer {
-    color: #64748b !important;
-}
-</style>
 * {
     box-sizing: border-box;
     margin: 0;
@@ -237,6 +114,7 @@ body {
     margin-bottom: 22px;
     color: #1e293b;
 }
+
 .card h2 {
     font-size: 18px;
     margin-bottom: 20px;
@@ -426,6 +304,7 @@ tr:hover td {
         font-size: 22px;
     }
 }
+
 /* DASHBOARD UPGRADE */
 body {
     background: #080f1e;
@@ -455,19 +334,17 @@ button:hover {
 h1, h2, h3 {
     letter-spacing: 0.3px;
 }
-/* ===== SEMILAB RETRO DESKTOP THEME ===== */
 
+/* ===== SEMILAB RETRO DESKTOP THEME ===== */
 body {
     background: #101827 !important;
     font-family: "Courier New", monospace !important;
 }
 
-/* Desktop background */
 .main {
     background: #101827 !important;
 }
 
-/* Window / cards */
 .card,
 .stat-card,
 .sidebar {
@@ -477,12 +354,10 @@ body {
     box-shadow: 4px 4px 0 #080e18 !important;
 }
 
-/* Window titles */
 h1, h2, h3 {
     font-family: "Courier New", monospace !important;
 }
 
-/* Retro buttons */
 button, .btn {
     background: #263f5b !important;
     color: #e0f2fe !important;
@@ -495,7 +370,6 @@ button:hover, .btn:hover {
     background: #38618a !important;
 }
 
-/* Sidebar menu */
 .sidebar .menu {
     border-radius: 2px !important;
     border: 1px solid transparent;
@@ -506,7 +380,6 @@ button:hover, .btn:hover {
     border: 1px solid #8ab8dc !important;
 }
 
-/* Table */
 table {
     border-collapse: collapse;
 }
@@ -515,7 +388,6 @@ th, td {
     border: 1px solid #52718f !important;
 }
 
-/* Input */
 input {
     background: #0c1726 !important;
     color: #e0f2fe !important;
@@ -523,13 +395,11 @@ input {
     border-radius: 2px !important;
 }
 
-/* Retro text */
 p, span, label {
     letter-spacing: 0.2px;
 }
 
 /* ===== RETRO WINDOWS DESKTOP ===== */
-
 body {
     background: #061426 !important;
     font-family: Tahoma, Arial, sans-serif !important;
@@ -543,27 +413,17 @@ body {
     padding: 25px !important;
     overflow: auto;
 }
+
 .main.retro-desktop > *:not(.desktop-icons):not(.app-window):not(.desktop-learning) {
     display: none !important;
 }
 
-/* AREA DESKTOP */
-
 /* SEMICONDUCTOR LAB WALLPAPER */
-
 body {
     background:
         radial-gradient(ellipse at 75% 20%, rgba(0, 180, 255, 0.20), transparent 35%),
         radial-gradient(ellipse at 20% 80%, rgba(0, 100, 180, 0.20), transparent 40%),
         #061326 !important;
-}
-
-.main.retro-desktop {
-    position: relative;
-    background: transparent !important;
-    min-height: 100vh;
-    padding: 25px !important;
-    overflow: auto;
 }
 
 /* CIRCUIT GLOW */
@@ -580,7 +440,7 @@ body {
     pointer-events: none;
 }
 
-/* DESKTOP ICON GLOW */
+/* DESKTOP ICON */
 .desktop-icon span {
     font-size: 38px !important;
     filter: drop-shadow(0 0 8px #38bdf8);
@@ -591,21 +451,11 @@ body {
     outline: 1px solid rgba(56, 189, 248, 0.5);
 }
 
-/* ICON LABEL */
 .desktop-icon small {
     color: #e0f7ff;
     text-shadow: 0 0 6px #0284c7;
 }
 
-.main.retro-desktop {
-    position: relative;
-    background: transparent !important;
-    min-height: 100vh;
-    padding: 25px !important;
-    overflow: auto;
-}
-
-/* IKON DESKTOP */
 .desktop-icons {
     display: none !important;
     grid-template-columns: 90px 90px;
@@ -645,10 +495,6 @@ body {
     font-size: 32px;
 }
 
-.desktop-icon span {
-    font-size: 32px;
-}
-
 .desktop-icon small {
     font-size: 11px;
     text-align: center;
@@ -682,18 +528,6 @@ body {
 
 .app-window.active {
     display: flex !important;
-}
-    position: absolute;
-    width: min(850px, calc(100% - 40px));
-    max-height: 80vh;
-    display: flex;
-    flex-direction: column;
-    background: #10243a;
-    border: 2px solid #28c8e8;
-    box-shadow:
-        0 0 12px rgba(0, 210, 255, 0.35),
-        5px 5px 0 rgba(0, 0, 0, 0.35);
-    overflow: hidden;
 }
 
 .window-titlebar {
@@ -927,6 +761,7 @@ body {
     margin-bottom: 15px;
     text-shadow: 0 0 12px rgba(34, 211, 238, 0.4);
 }
+
 .window-content h2 {
     color: #38bdf8;
     font-size: 21px;
@@ -948,6 +783,7 @@ body {
 .window-content strong {
     color: #67e8f9;
 }
+
 .window-content button {
     position: relative;
     z-index: 9999;
@@ -967,7 +803,7 @@ body {
     box-shadow: 0 0 14px rgba(34, 211, 238, 0.5);
     transform: translateY(-2px);
 }
-                 
+
 /* SEMILAB ANIMATED BACKGROUND */
 body {
     background: #061426 !important;
@@ -1027,7 +863,7 @@ body::after {
     to {
         background-position: 0 -300px, 50px -220px, 100px -400px;
     }
-}  
+}
 
 /* ANIMASI ATOM SILIKON */
 .atom-background {
@@ -1118,11 +954,9 @@ body::after {
     z-index: 0;
     pointer-events: none;
     opacity: 0.06;
-
     background-image:
         linear-gradient(90deg, transparent 49%, rgba(0, 210, 255, 0.5) 50%, transparent 51%),
         linear-gradient(0deg, transparent 49%, rgba(0, 210, 255, 0.5) 50%, transparent 51%);
-
     background-size: 90px 90px;
     animation: circuitMove 20s linear infinite;
 }
@@ -1137,10 +971,6 @@ body::after {
 }
 
 /* PHYSICS LIBRARY - HALAMAN UTAMA */
-.main.retro-desktop {
-    background: #ffffff !important;
-}
-
 .desktop-learning {
     display: block;
     position: relative;
@@ -1149,8 +979,6 @@ body::after {
     margin: 0 !important;
     padding: 35px 50px;
     box-sizing: border-box;
-    background: #ffffff !important;
-    color: #1e293b !important;
     border: none !important;
     border-radius: 0 !important;
     box-shadow: none !important;
@@ -1163,34 +991,280 @@ body::after {
     display: none !important;
 }
 
-/* UBAH SELURUH LATAR DESKTOP MENJADI PUTIH */
+/* =====================================
+   SEMI LAB - WHITE THEME
+   (sengaja ditaruh PALING BAWAH supaya menang
+   dari semua tema gelap di atas)
+===================================== */
+
 html,
 body {
-    background: #ffffff !important;
+    background: #f4f7fb !important;
     background-image: none !important;
+    color: #1e293b !important;
 }
 
-.main,
-.main.retro-desktop {
-    background: #ffffff !important;
-    background-image: none !important;
+body::before,
+body::after {
+    display: none !important;
 }
 
+.atom-background,
+.circuit-background {
+    opacity: 0.35;
+}
+
+/* Sidebar */
 .sidebar {
     background: #ffffff !important;
     background-image: none !important;
+    border-right: 1px solid #dbe3ed !important;
+    color: #1e293b !important;
+}
+
+.sidebar * {
+    color: #334155;
+}
+
+.sidebar .logo,
+.sidebar .logo * {
+    color: #0369a1;
+}
+
+.sidebar .menu.active,
+.sidebar .menu:hover {
+    background: #eaf2fa !important;
+    border: 1px solid #bcd6ea !important;
+    color: #0369a1 !important;
+}
+
+.sidebar .menu.active *,
+.sidebar .menu:hover * {
+    color: #0369a1 !important;
+}
+
+/* Area utama */
+.main,
+main,
+.main.retro-desktop {
+    background: #f4f7fb !important;
+    background-image: none !important;
+    color: #1e293b !important;
+}
+
+.main.retro-desktop::after {
+    display: none !important;
+}
+
+.desktop-learning {
+    background: #ffffff !important;
+    color: #1e293b !important;
+}
+
+/* Judul dan teks */
+h1, h2, h3, h4 {
+    color: #1e293b !important;
+}
+
+.cyan {
+    color: #0369a1 !important;
+}
+
+p, label, small, span {
+    color: #475569;
+}
+
+.header p {
+    color: #64748b !important;
+}
+
+/* Kartu */
+.card,
+.stat-card,
+.window,
+.panel {
+    background: #ffffff !important;
+    color: #1e293b !important;
+    border: 1px solid #dbe3ed !important;
+    border-radius: 12px !important;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.06) !important;
+}
+
+.stat-card h2 {
+    color: #0369a1 !important;
+}
+
+.stat-card p,
+.stat-card small {
+    color: #475569 !important;
+}
+
+/* Status & pesan */
+.status {
+    background: #dcfce7 !important;
+    color: #15803d !important;
+}
+
+.success {
+    color: #15803d !important;
+}
+
+.error {
+    background: #fee2e2 !important;
+    color: #b91c1c !important;
+}
+
+/* Form dan upload */
+.upload-box {
+    background: #f8fafc !important;
+    border: 1px dashed #94a3b8 !important;
+}
+
+.upload-box p {
+    color: #475569 !important;
+}
+
+input,
+select,
+textarea {
+    background: #ffffff !important;
+    color: #1e293b !important;
+    border: 1px solid #cbd5e1 !important;
+}
+
+input[type="file"] {
+    color: #334155 !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #94a3b8 !important;
+}
+
+/* Tombol */
+button {
+    background: #0369a1 !important;
+    color: #ffffff !important;
+    border: 1px solid #0369a1 !important;
+}
+
+button:hover {
+    background: #075985 !important;
+}
+
+/* Tabel */
+table {
+    background: #ffffff !important;
+    color: #334155 !important;
+    border-collapse: collapse;
+}
+
+th {
+    background: #eaf2fa !important;
+    color: #075985 !important;
+    border: 1px solid #dbe3ed !important;
+}
+
+td {
+    background: #ffffff !important;
+    color: #334155 !important;
+    border: 1px solid #e2e8f0 !important;
+}
+
+tr:hover td {
+    background: #f1f5f9 !important;
 }
 
 #dataTable td {
-    color: #e2e8f0 !important;
+    color: #334155 !important;
     opacity: 1 !important;
 }
 
 #dataTable th {
-    color: #38bdf8 !important;
+    color: #075985 !important;
 }
-</style>
-    
+
+/* Area grafik */
+canvas {
+    background: #ffffff !important;
+}
+
+/* Garis pemisah */
+hr {
+    border-color: #dbe3ed !important;
+}
+
+/* Link */
+a {
+    color: #0369a1 !important;
+}
+
+/* Footer */
+footer,
+.footer {
+    color: #64748b !important;
+}
+
+/* Section Home (style inline-nya gelap, ditimpa di sini) */
+#home {
+    background: linear-gradient(120deg, #e0f2fe, #f4f7fb) !important;
+    border: 1px solid #bae6fd !important;
+}
+
+#home p {
+    color: #475569 !important;
+}
+
+#home p:first-child {
+    color: #0369a1 !important;
+}
+
+#home h1 span {
+    color: #0369a1 !important;
+}
+
+#startAnalysisButton {
+    background: #0369a1 !important;
+    color: #ffffff !important;
+}
+
+/* Learning Center & Documentation (teks inline-nya terang, ditimpa di sini) */
+#learning p,
+#documentation p,
+#learning b,
+#documentation b {
+    color: #475569 !important;
+}
+
+#learning h3,
+#documentation h3 {
+    color: #0369a1 !important;
+}
+
+#learning p[style*="font-size:22px"] {
+    color: #0369a1 !important;
+}
+
+/* Kotak referensi & flowchart */
+#learning div[style*="background:#0b1728"],
+#documentation div[style*="background:#0b1728"] {
+    background: #f8fafc !important;
+    border: 1px solid #dbe3ed !important;
+}
+
+#documentation div[style*="background:#1e3a56"] {
+    background: #eaf2fa !important;
+    color: #0f172a !important;
+    border: 1px solid #bcd6ea !important;
+}
+
+#documentation div[style*="color:#38bdf8"] {
+    color: #0369a1 !important;
+}
+
+#documentation div[style*="color:#a9bbd1"] {
+    color: #64748b !important;
+}
 </style>
 </head>
 
@@ -1292,11 +1366,11 @@ body {
             <h3>Semiconductor Data Analysis</h3>
             <p>Upload file CSV untuk memulai analisis material</p>
 
-<form id="uploadForm">
-    <input type="file" id="datasetFile" accept=".csv,.xlsx" required>
-    <br>
-    <button type="submit">⚡ Analisis Data</button>
-</form>
+            <form id="uploadForm">
+                <input type="file" id="datasetFile" accept=".csv,.xlsx" required>
+                <br>
+                <button type="submit">⚡ Analisis Data</button>
+            </form>
         </div>
     </div>
 
@@ -1319,7 +1393,7 @@ body {
 
         <div class="stat-card">
             <p>Resistivitas Minimum</p>
-           <h2 id="statMinimum">—</h2>
+            <h2 id="statMinimum">—</h2>
             <small>Ω cm</small>
         </div>
 
@@ -1349,28 +1423,28 @@ body {
         </div>
 
         <div class="card">
-   <h2>⚛️ Silicon Dynamic Visualization</h2>
+            <h2>⚛️ Silicon Dynamic Visualization</h2>
 
-<p>Visualisasi perubahan sifat listrik silikon tipe-P terhadap temperatur.</p>
+            <p>Visualisasi perubahan sifat listrik silikon tipe-P terhadap temperatur.</p>
 
-<div class="chart-container">
-    <canvas id="animatedChart"></canvas>
-</div>
+            <div class="chart-container">
+                <canvas id="animatedChart"></canvas>
+            </div>
 
-<div class="chart-container" style="margin-top:25px;">
-    <canvas id="animatedConductivityChart"></canvas>
-</div>
+            <div class="chart-container" style="margin-top:25px;">
+                <canvas id="animatedConductivityChart"></canvas>
+            </div>
 
-    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:15px;">
-        <button id="playAnimation">▶ Play</button>
-        <button id="pauseAnimation">⏸ Pause</button>
-        <button id="resetAnimation">↻ Reset</button>
-    </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:15px;">
+                <button id="playAnimation">▶ Play</button>
+                <button id="pauseAnimation">⏸ Pause</button>
+                <button id="resetAnimation">↻ Reset</button>
+            </div>
 
-    <p id="animationInfo" style="margin-top:12px;">
-        Temperatur: -- °C | Resistivitas: -- Ω·cm
-    </p>
-</div>
+            <p id="animationInfo" style="margin-top:12px;">
+                Temperatur: -- °C | Resistivitas: -- Ω·cm
+            </p>
+        </div>
 
     </div>
 
@@ -1405,12 +1479,12 @@ body {
                         <td>100.00</td>
                         <td>1.00</td>
                         <td>1.00</td>
-                </tr>
-            </tbody>
+                    </tr>
+                </tbody>
 
             </table>
         </div>
-      </div>
+    </div>
 
 <!-- LEARNING CENTER -->
 <section id="learning" class="card">
@@ -1455,33 +1529,34 @@ body {
     <p style="font-size:22px; color:#38bdf8; margin-top:15px;">
         σ = 1 / ρ
     </p>
-<!-- REFERENSI MATERI -->
-<div style="
-    margin-top:30px;
-    padding:20px;
-    background:#0b1728;
-    border:1px solid #34516c;
-    border-radius:12px;
-">
-    <h3 style="color:#38bdf8; margin-bottom:15px;">
-        📚 Referensi Materi
-    </h3>
 
-    <p style="color:#a9bbd1; line-height:1.8;">
-        1. Georgia Institute of Technology — Semiconductor Devices.
-        <a href="https://ece.gatech.edu/" target="_blank"
-           style="color:#38bdf8;">Kunjungi sumber</a>
-    </p>
+    <!-- REFERENSI MATERI -->
+    <div style="
+        margin-top:30px;
+        padding:20px;
+        background:#0b1728;
+        border:1px solid #34516c;
+        border-radius:12px;
+    ">
+        <h3 style="color:#38bdf8; margin-bottom:15px;">
+            📚 Referensi Materi
+        </h3>
 
-    <p style="color:#a9bbd1; line-height:1.8; margin-top:12px;">
-        2. IIT Bombay — Semiconductor Devices Lecture.
-        <a href="https://www.ee.iitb.ac.in/" target="_blank"
-           style="color:#38bdf8;">Kunjungi sumber</a>
-    </p>
-</div>
+        <p style="color:#a9bbd1; line-height:1.8;">
+            1. Georgia Institute of Technology — Semiconductor Devices.
+            <a href="https://ece.gatech.edu/" target="_blank"
+               style="color:#38bdf8;">Kunjungi sumber</a>
+        </p>
+
+        <p style="color:#a9bbd1; line-height:1.8; margin-top:12px;">
+            2. IIT Bombay — Semiconductor Devices Lecture.
+            <a href="https://www.ee.iitb.ac.in/" target="_blank"
+               style="color:#38bdf8;">Kunjungi sumber</a>
+        </p>
+    </div>
 </section>
 
- <!-- DOCUMENTATION SECTION -->
+<!-- DOCUMENTATION SECTION -->
 <section id="documentation" class="card">
 
     <h2>📄 Project Documentation</h2>
@@ -1502,87 +1577,88 @@ body {
         pembuatan program, desain antarmuka, hingga
         pengujian dan publikasi website.
     </p>
-<!-- FLOWCHART PEMBUATAN WEBSITE -->
-<div style="
-    margin:25px 0 35px;
-    padding:20px;
-    background:#0b1728;
-    border:1px solid #34516c;
-    border-radius:12px;
-    text-align:center;
-">
 
-    <div style="color:#38bdf8; font-weight:bold; padding:12px;">
-        MULAI
+    <!-- FLOWCHART PEMBUATAN WEBSITE -->
+    <div style="
+        margin:25px 0 35px;
+        padding:20px;
+        background:#0b1728;
+        border:1px solid #34516c;
+        border-radius:12px;
+        text-align:center;
+    ">
+
+        <div style="color:#38bdf8; font-weight:bold; padding:12px;">
+            MULAI
+        </div>
+
+        <div style="color:#a9bbd1;">↓</div>
+
+        <div style="background:#1e3a56; padding:14px; border-radius:8px;">
+            Identifikasi Kebutuhan Website
+        </div>
+
+        <div style="color:#a9bbd1;">↓</div>
+
+        <div style="background:#1e3a56; padding:14px; border-radius:8px;">
+            Persiapan Dataset Semikonduktor
+        </div>
+
+        <div style="color:#a9bbd1;">↓</div>
+
+        <div style="background:#1e3a56; padding:14px; border-radius:8px;">
+            Perancangan Antarmuka Website
+        </div>
+
+        <div style="color:#a9bbd1;">↓</div>
+
+        <div style="background:#1e3a56; padding:14px; border-radius:8px;">
+            Pembuatan Struktur HTML dan Desain CSS
+        </div>
+
+        <div style="color:#a9bbd1;">↓</div>
+
+        <div style="background:#1e3a56; padding:14px; border-radius:8px;">
+            Pembuatan JavaScript untuk Analisis Data
+        </div>
+
+        <div style="color:#a9bbd1;">↓</div>
+
+        <div style="background:#1e3a56; padding:14px; border-radius:8px;">
+            Integrasi Grafik, Statistik, dan Tabel
+        </div>
+
+        <div style="color:#a9bbd1;">↓</div>
+
+        <div style="background:#1e3a56; padding:14px; border-radius:8px;">
+            Pengujian Fitur Website
+        </div>
+
+        <div style="color:#a9bbd1;">↓</div>
+
+        <div style="background:#1e3a56; padding:14px; border-radius:8px;">
+            Upload File ke Repository GitHub
+        </div>
+
+        <div style="color:#a9bbd1;">↓</div>
+
+        <div style="background:#1e3a56; padding:14px; border-radius:8px;">
+            Publikasi melalui GitHub Pages
+        </div>
+
+        <div style="color:#a9bbd1;">↓</div>
+
+        <div style="background:#1e3a56; padding:14px; border-radius:8px;">
+            Website Siap Digunakan
+        </div>
+
+        <div style="color:#a9bbd1;">↓</div>
+
+        <div style="color:#38bdf8; font-weight:bold; padding:12px;">
+            SELESAI
+        </div>
+
     </div>
-
-    <div style="color:#a9bbd1;">↓</div>
-
-    <div style="background:#1e3a56; padding:14px; border-radius:8px;">
-        Identifikasi Kebutuhan Website
-    </div>
-
-    <div style="color:#a9bbd1;">↓</div>
-
-    <div style="background:#1e3a56; padding:14px; border-radius:8px;">
-        Persiapan Dataset Semikonduktor
-    </div>
-
-    <div style="color:#a9bbd1;">↓</div>
-
-    <div style="background:#1e3a56; padding:14px; border-radius:8px;">
-        Perancangan Antarmuka Website
-    </div>
-
-    <div style="color:#a9bbd1;">↓</div>
-
-    <div style="background:#1e3a56; padding:14px; border-radius:8px;">
-        Pembuatan Struktur HTML dan Desain CSS
-    </div>
-
-    <div style="color:#a9bbd1;">↓</div>
-
-    <div style="background:#1e3a56; padding:14px; border-radius:8px;">
-        Pembuatan JavaScript untuk Analisis Data
-    </div>
-
-    <div style="color:#a9bbd1;">↓</div>
-
-    <div style="background:#1e3a56; padding:14px; border-radius:8px;">
-        Integrasi Grafik, Statistik, dan Tabel
-    </div>
-
-    <div style="color:#a9bbd1;">↓</div>
-
-    <div style="background:#1e3a56; padding:14px; border-radius:8px;">
-        Pengujian Fitur Website
-    </div>
-
-    <div style="color:#a9bbd1;">↓</div>
-
-    <div style="background:#1e3a56; padding:14px; border-radius:8px;">
-        Upload File ke Repository GitHub
-    </div>
-
-    <div style="color:#a9bbd1;">↓</div>
-
-    <div style="background:#1e3a56; padding:14px; border-radius:8px;">
-        Publikasi melalui GitHub Pages
-    </div>
-
-    <div style="color:#a9bbd1;">↓</div>
-
-    <div style="background:#1e3a56; padding:14px; border-radius:8px;">
-        Website Siap Digunakan
-    </div>
-
-    <div style="color:#a9bbd1;">↓</div>
-
-    <div style="color:#38bdf8; font-weight:bold; padding:12px;">
-        SELESAI
-    </div>
-
-</div>
 
     <h3 style="color:#38bdf8; margin-top:30px;">
         2. Flowchart Alur Sistem
@@ -1595,70 +1671,71 @@ body {
         konduktivitas, hingga menampilkan grafik dan tabel.
     </p>
 
-<!-- FLOWCHART ALUR SISTEM -->
-<div style="
-    margin:25px 0 20px;
-    padding:20px;
-    background:#0b1728;
-    border:1px solid #34516c;
-    border-radius:12px;
-    text-align:center;
-">
+    <!-- FLOWCHART ALUR SISTEM -->
+    <div style="
+        margin:25px 0 20px;
+        padding:20px;
+        background:#0b1728;
+        border:1px solid #34516c;
+        border-radius:12px;
+        text-align:center;
+    ">
 
-    <div style="color:#38bdf8; font-weight:bold; padding:12px;">
-        MULAI
+        <div style="color:#38bdf8; font-weight:bold; padding:12px;">
+            MULAI
+        </div>
+
+        <div style="color:#a9bbd1;">↓</div>
+
+        <div style="background:#1e3a56; padding:14px; border-radius:8px;">
+            Pengguna Membuka Website
+        </div>
+
+        <div style="color:#a9bbd1;">↓</div>
+
+        <div style="background:#1e3a56; padding:14px; border-radius:8px;">
+            Upload Dataset CSV atau Excel
+        </div>
+
+        <div style="color:#a9bbd1;">↓</div>
+
+        <div style="background:#1e3a56; padding:14px; border-radius:8px;">
+            Validasi Format dan Kolom Dataset
+        </div>
+
+        <div style="color:#a9bbd1;">↓</div>
+
+        <div style="background:#1e3a56; padding:14px; border-radius:8px;">
+            Konversi Temperatur dan Resistivitas
+        </div>
+
+        <div style="color:#a9bbd1;">↓</div>
+
+        <div style="background:#1e3a56; padding:14px; border-radius:8px;">
+            Perhitungan Konduktivitas
+        </div>
+
+        <div style="color:#a9bbd1;">↓</div>
+
+        <div style="background:#1e3a56; padding:14px; border-radius:8px;">
+            Perhitungan Statistik Data
+        </div>
+
+        <div style="color:#a9bbd1;">↓</div>
+
+        <div style="background:#1e3a56; padding:14px; border-radius:8px;">
+            Menampilkan Grafik dan Tabel
+        </div>
+
+        <div style="color:#a9bbd1;">↓</div>
+
+        <div style="color:#38bdf8; font-weight:bold; padding:12px;">
+            SELESAI
+        </div>
+
     </div>
-
-    <div style="color:#a9bbd1;">↓</div>
-
-    <div style="background:#1e3a56; padding:14px; border-radius:8px;">
-        Pengguna Membuka Website
-    </div>
-
-    <div style="color:#a9bbd1;">↓</div>
-
-    <div style="background:#1e3a56; padding:14px; border-radius:8px;">
-        Upload Dataset CSV atau Excel
-    </div>
-
-    <div style="color:#a9bbd1;">↓</div>
-
-    <div style="background:#1e3a56; padding:14px; border-radius:8px;">
-        Validasi Format dan Kolom Dataset
-    </div>
-
-    <div style="color:#a9bbd1;">↓</div>
-
-    <div style="background:#1e3a56; padding:14px; border-radius:8px;">
-        Konversi Temperatur dan Resistivitas
-    </div>
-
-    <div style="color:#a9bbd1;">↓</div>
-
-    <div style="background:#1e3a56; padding:14px; border-radius:8px;">
-        Perhitungan Konduktivitas
-    </div>
-
-    <div style="color:#a9bbd1;">↓</div>
-
-    <div style="background:#1e3a56; padding:14px; border-radius:8px;">
-        Perhitungan Statistik Data
-    </div>
-
-    <div style="color:#a9bbd1;">↓</div>
-
-    <div style="background:#1e3a56; padding:14px; border-radius:8px;">
-        Menampilkan Grafik dan Tabel
-    </div>
-
-    <div style="color:#a9bbd1;">↓</div>
-
-    <div style="color:#38bdf8; font-weight:bold; padding:12px;">
-        SELESAI
-    </div>
-
-</div>
 </section>
+
     <div class="footer">
         Semiconductor Property Analyzer | ALPRO UAS | Material Physics
     </div>
