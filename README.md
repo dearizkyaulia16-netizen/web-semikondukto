@@ -1,5 +1,12 @@
 # Web Semikondukto – Semiconductor Analyzer
 
+## Anggota Kelompok
+
+**Kelas Fisika B, Universitas Pendidikan Indonesia**
+
+1. Dea Rizky Aulia (2607047)
+2. Shella Putri Nur Aini (2603242)
+
 ## Deskripsi Proyek
 Web Semikondukto merupakan aplikasi berbasis web yang dikembangkan untuk membantu menganalisis karakteristik listrik material semikonduktor berdasarkan data temperatur dan resistivitas.
 
