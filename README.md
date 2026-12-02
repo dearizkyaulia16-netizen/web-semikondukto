@@ -8,6 +8,25 @@
 2. Shella Putri Nur Aini (2603242)
 
 ## Deskripsi Proyek
+## Rumusan Masalah
+
+Bagaimana pengaruh temperatur terhadap resistivitas dan konduktivitas silikon tipe-P, dan berapa energi aktivasi yang dapat diperoleh dari data tersebut?
+
+## Metode Analisis Lanjut
+
+- **Regresi linear:** ρ = a·T + b
+- **Regresi Arrhenius:** ln ρ = ln ρ₀ + (Ea/k)(1/T). Dari kemiringan grafik diperoleh energi aktivasi (Ea).
+- **Prediksi:** menghitung resistivitas dan konduktivitas pada temperatur yang belum terukur.
+- **Validasi:** Ea hasil regresi dibandingkan dengan nilai literatur (celah pita Si dan energi ionisasi boron), lengkap dengan selisih relatif.
+
+## Cara Menjalankan Program Python
+
+```bash
+pip install -r requirements.txt
+python analisis_ml.py dataset_silikon_p_type.csv --prediksi 100 150
+```
+
+Program akan mencetak persamaan regresi, nilai R², energi aktivasi, hasil validasi, dan menyimpan grafik `hasil_regresi.png`.
 Web Semikondukto merupakan aplikasi berbasis web yang dikembangkan untuk membantu menganalisis karakteristik listrik material semikonduktor berdasarkan data temperatur dan resistivitas.
 
 Aplikasi ini dibuat menggunakan Python dan Flask dengan tampilan dashboard interaktif.
