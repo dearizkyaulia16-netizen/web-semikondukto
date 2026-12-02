@@ -1287,7 +1287,6 @@ footer,
     box-shadow: none !important;
     background: #ffffff !important;
 }
-    
 </style>
 </head>
 
@@ -1467,6 +1466,53 @@ footer,
             <p id="animationInfo" style="margin-top:12px;">
                 Temperatur: -- °C | Resistivitas: -- Ω·cm
             </p>
+        </div>
+
+        <!-- ANALISIS LANJUT: REGRESI, PREDIKSI, VALIDASI -->
+        <div class="card" id="analisisLanjut">
+            <h2>🤖 Analisis Lanjut: Regresi dan Prediksi</h2>
+
+            <p>
+                Model regresi dihitung otomatis dari tabel data setelah dataset dianalisis:
+                regresi linear (ρ terhadap T) dan regresi Arrhenius (ln ρ terhadap 1/T).
+            </p>
+
+            <p id="mlStatus" style="margin:12px 0;">Menunggu dataset...</p>
+
+            <div class="chart-container">
+                <canvas id="chartRegression"></canvas>
+            </div>
+
+            <div class="table-wrap" style="margin-top:20px;">
+                <table id="mlResultTable" style="min-width:600px;">
+                    <thead>
+                        <tr>
+                            <th>Model</th>
+                            <th>Persamaan</th>
+                            <th>R²</th>
+                        </tr>
+                    </thead>
+                    <tbody id="mlResultBody"></tbody>
+                </table>
+            </div>
+
+            <h3 style="margin-top:25px;">Prediksi Resistivitas</h3>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:10px;">
+                <input type="number" id="mlPredTemp" placeholder="Temperatur (°C)"
+                       step="any" value="100" style="padding:10px; max-width:220px;">
+                <button id="mlPredBtn" type="button">Prediksi</button>
+            </div>
+            <p id="mlPredOut" style="margin-top:12px;"></p>
+
+            <h3 style="margin-top:25px;">Validasi dengan Literatur</h3>
+            <select id="mlLitSelect" style="padding:10px; margin-top:10px; max-width:100%;">
+                <option value="gap">Pita energi Si (Ea ≈ 0,56 eV, daerah intrinsik)</option>
+                <option value="acceptor">Ionisasi akseptor boron (≈ 0,045 eV, daerah ekstrinsik)</option>
+            </select>
+            <p id="mlValidation" style="margin-top:12px;"></p>
+
+            <h3 style="margin-top:25px;">Interpretasi</h3>
+            <p id="mlInterpretation" style="margin-top:10px;"></p>
         </div>
 
     </div>
@@ -1767,6 +1813,7 @@ footer,
 
 <script src="desktop.js"></script>
 <script src="app.js"></script>
+<script src="analysis.js"></script>
 
 </body>
 </html>
