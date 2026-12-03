@@ -116,24 +116,6 @@ Selisih relatif dihitung dalam persen. Pembandingan hanya bermakna jika resistiv
 2. Buka menu **Wave Laboratory** untuk melihat grafik, animasi, serta hasil regresi dan prediksi.
 3. Buka menu **Material Database** untuk melihat tabel data.
 
-**Versi Python (analisis regresi).**
-
-```bash
-pip install -r requirements.txt
-python analisis_ml.py dataset_silikon_p_type.csv --prediksi 100 150
-```
-
-Program mencetak persamaan regresi, nilai R², energi aktivasi, hasil validasi, dan menyimpan grafik `hasil_regresi.png`.
-
-**Versi Python (aplikasi web lokal).**
-
-```bash
-pip install -r requirements.txt
-python web_app.py
-```
-
-Lalu buka alamat yang tampil di terminal (biasanya http://127.0.0.1:5000).
-
 ## Dokumentasi
 
 ### 1. Flowchart Pembuatan Website
