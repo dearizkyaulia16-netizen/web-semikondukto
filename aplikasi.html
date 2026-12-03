@@ -1867,5 +1867,22 @@ footer,
 <script src="app.js"></script>
 <script src="analysis.js"></script>
 
+<script>
+window.addEventListener('load', function () {
+  fetch('dataset_silikon_p_type.csv')
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.blob(); })
+    .then(function (blob) {
+      var input = document.getElementById('datasetFile');
+      if (!input) return;
+      var dt = new DataTransfer();
+      dt.items.add(new File([blob], 'dataset_silikon_p_type.csv', { type: 'text/csv' }));
+      input.files = dt.files;
+      var form = input.closest('form');
+      if (form) form.requestSubmit();
+    })
+    .catch(function () {});
+});
+</script>
+
 </body>
 </html>
