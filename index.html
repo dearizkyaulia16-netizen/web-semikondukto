@@ -60,12 +60,8 @@ section{padding:44px 0}
 table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:16px}
 th{background:var(--dark);color:#fff;text-align:left;padding:10px 14px;font-weight:600}
 td{padding:10px 14px;border-top:1px solid var(--line);color:var(--mut)}
-.scroll{max-height:340px;overflow:auto;border:1px solid var(--line);border-radius:14px;background:#fff}
-.scroll table{border:0;border-radius:0}
-.scroll th{position:sticky;top:0}
 .chartbox{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px;margin-top:16px;height:360px}
 .flow{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;overflow:auto;text-align:center;margin-bottom:18px}
-.note{font-size:14px;color:var(--mut);margin-top:8px}
 .steps{counter-reset:s}
 .steps .card{counter-increment:s}
 .steps .card::before{content:counter(s);display:inline-flex;width:32px;height:32px;border-radius:50%;background:var(--acc);color:#fff;align-items:center;justify-content:center;font-weight:700;margin-bottom:8px}
@@ -147,8 +143,6 @@ footer h2{margin-bottom:10px}
 
     <h3>Data yang digunakan</h3>
     <div class="stats" id="dsStats"><div class="stat"><b>...</b><span>Memuat data</span></div></div>
-    <div class="scroll"><table><thead><tr><th>No</th><th>Temperatur (&deg;C)</th><th>Temperatur (K)</th><th>Resistivitas (&Omega;&middot;cm)</th><th>Konduktivitas (S/m)</th></tr></thead><tbody id="dsBody"></tbody></table></div>
-    <p class="note" id="dsNote">Menampilkan 50 baris pertama.</p>
     <div class="chartbox"><canvas id="dsChart"></canvas></div>
   </div></div>
 </section>
@@ -299,7 +293,7 @@ try{mermaid.initialize({startOnLoad:true,theme:'base',themeVariables:{primaryCol
 (function(){
   var CSV='dataset_silikon_p_type.csv';
   function f(n,d){return Number(n).toLocaleString('id-ID',{maximumFractionDigits:d});}
-  fetch(CSV).then(function(r){if(!r.ok)throw new Error(r.status);return r.text();}).then(function(txt){
+  fetch(CSV).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.text();}).then(function(txt){
     var lines=txt.replace(/^\uFEFF/,'').trim().split(/\r?\n/);
     var sep=lines[0].indexOf(';')>-1?';':',';
     var head=lines[0].split(sep).map(function(h){return h.trim().toLowerCase();});
@@ -311,7 +305,7 @@ try{mermaid.initialize({startOnLoad:true,theme:'base',themeVariables:{primaryCol
       var t=parseFloat(c[iT]),r=parseFloat(c[iR]);
       if(isFinite(t)&&isFinite(r)&&r>0)rows.push([t,r]);
     }
-    if(!rows.length)throw new Error('kosong');
+    if(!rows.length)throw new Error('Kolom Temperatur/Resistivitas tidak ditemukan');
     var ts=rows.map(function(x){return x[0];}),rs=rows.map(function(x){return x[1];});
     var mn=function(a){return a.reduce(function(m,v){return v<m?v:m;},Infinity);};
     var mx=function(a){return a.reduce(function(m,v){return v>m?v:m;},-Infinity);};
@@ -320,19 +314,13 @@ try{mermaid.initialize({startOnLoad:true,theme:'base',themeVariables:{primaryCol
       '<div class="stat"><b>'+f(mn(ts),1)+' - '+f(mx(ts),1)+'</b><span>Rentang suhu (&deg;C)</span></div>'+
       '<div class="stat"><b>'+f(mn(rs),2)+'</b><span>Resistivitas min (&Omega;&middot;cm)</span></div>'+
       '<div class="stat"><b>'+f(mx(rs),0)+'</b><span>Resistivitas maks (&Omega;&middot;cm)</span></div>';
-    var h='';
-    rows.slice(0,50).forEach(function(x,i){
-      h+='<tr><td>'+(i+1)+'</td><td>'+f(x[0],2)+'</td><td>'+f(x[0]+273.15,2)+'</td><td>'+f(x[1],3)+'</td><td>'+f(1/(x[1]*0.01),4)+'</td></tr>';
-    });
-    document.getElementById('dsBody').innerHTML=h;
-    document.getElementById('dsNote').textContent='Menampilkan 50 dari '+f(rows.length,0)+' baris.';
     var step=Math.max(1,Math.floor(rows.length/1500)),pts=[];
     for(var k=0;k<rows.length;k+=step)pts.push({x:rows[k][0],y:rows[k][1]});
     try{new Chart(document.getElementById('dsChart'),{type:'scatter',
       data:{datasets:[{label:'Resistivitas vs Temperatur',data:pts,pointRadius:2,backgroundColor:'#0891b2'}]},
       options:{maintainAspectRatio:false,scales:{x:{title:{display:true,text:'Temperatur (\u00B0C)'}},y:{title:{display:true,text:'Resistivitas (\u03A9\u00B7cm)'}}}}});}catch(e){}
-  }).catch(function(){
-    document.getElementById('dsStats').innerHTML='<div class="card" style="grid-column:1/-1"><p>Dataset belum bisa dimuat. Pastikan file <b>dataset_silikon_p_type.csv</b> sudah diunggah ke repository GitHub (satu folder dengan index.html).</p></div>';
+  }).catch(function(err){
+    document.getElementById('dsStats').innerHTML='<div class="card" style="grid-column:1/-1"><p>Dataset belum bisa dimuat ('+err.message+'). Pastikan file <b>dataset_silikon_p_type.csv</b> sudah diunggah ke repository GitHub (satu folder dengan index.html) dan halaman dibuka lewat link GitHub Pages.</p></div>';
   });
 })();
 </script>
