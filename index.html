@@ -4,99 +4,93 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Web Semikondukto - Penganalisis Semikonduktor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fira+Mono:wght@400;500&family=Fira+Sans:wght@400;500;600;700&family=Playfair+Display+SC:wght@700;900&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#0f172a;--mut:#475569;--line:#e2e8f0;--bg:#f8fafc;--card:#fff;--acc:#0891b2;--acc2:#0369a1;--dark:#0b1f3a}
+:root{--ink:#1f2b47;--mut:#4b5a77;--bg:#fce4e4;--card:#fff8f7;--line:#f0cfd3;--acc:#b85f77;--acc2:#9a4a62;--soft:#f9d3d8}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:70px}
-body{font-family:"Segoe UI",system-ui,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
+body{font-family:"Fira Sans",system-ui,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;font-size:17px}
 a{color:var(--acc2)}
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
 /* nav */
-nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:58px}
-.brand{font-weight:700;font-size:15px;white-space:nowrap}
-.brand small{color:var(--mut);font-weight:500;margin-left:6px}
-.links{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
-.links a{text-decoration:none;color:var(--mut);font-size:13px;padding:6px 10px;border-radius:8px}
-.links a:hover{background:#e0f2fe;color:var(--acc2)}
-.links a.cta{background:var(--acc);color:#fff;font-weight:600}
-.links a.cta:hover{background:var(--acc2);color:#fff}
+nav{position:sticky;top:0;z-index:50;background:rgba(252,228,228,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{padding:6px 14px}
+.links{display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px}
+.links a{text-decoration:none;color:var(--ink);font-weight:500;font-size:17px;padding:10px 12px;border-radius:12px;white-space:nowrap}
+.links a:hover{background:var(--soft)}
+.links a.cta{background:var(--acc);color:#fff;font-weight:600;padding:12px 20px;margin-left:6px}
+.links a.cta:hover{background:var(--acc2)}
+.links a.out{border:1px solid var(--line);color:var(--acc2);background:var(--card);font-weight:600;padding:11px 20px}
+/* type */
+.label{font-family:"Fira Mono",monospace;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
+h1,h2{font-family:"Playfair Display SC",Georgia,serif;font-weight:900;line-height:1.15;color:var(--ink);letter-spacing:.02em}
+h1{font-size:clamp(36px,7vw,64px);margin:10px 0 16px}
+h2{font-size:clamp(28px,4.5vw,40px);margin:8px 0 12px}
+h3{font-size:20px;margin:6px 0 8px}
+.lead{color:var(--mut);max-width:720px;margin-bottom:24px}
 /* hero */
-.hero{background:linear-gradient(135deg,#0b1f3a 0%,#0c4a6e 100%);color:#fff;padding:90px 0 80px}
-.eyebrow{color:#67e8f9;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
-.hero h1{font-size:clamp(34px,6vw,58px);line-height:1.1;margin:12px 0 18px}
-.hero p{max-width:640px;color:#cbd5e1;font-size:17px}
-.meta{margin-top:18px;color:#94a3b8;font-size:14px}
-.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
-.btn{display:inline-block;padding:13px 24px;border-radius:12px;text-decoration:none;font-weight:600;font-size:15px;border:2px solid transparent;transition:.15s}
-.btn.p{background:#22d3ee;color:#04283a}
-.btn.p:hover{background:#67e8f9;transform:translateY(-2px)}
-.btn.s{border-color:#7dd3fc;color:#e0f2fe}
-.btn.s:hover{background:rgba(255,255,255,.1)}
-.btn.d{background:var(--acc);color:#fff}
-.btn.d:hover{background:var(--acc2)}
-.btn.o{border-color:var(--acc);color:var(--acc2)}
-.btn.o:hover{background:#e0f2fe}
+.hero{padding:70px 0 50px}
+.hero p{max-width:680px;color:var(--mut);font-size:19px}
+.meta{margin-top:16px;font-family:"Fira Mono",monospace;font-size:14px;color:var(--acc2)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-block;padding:15px 26px;border-radius:16px;text-decoration:none;font-weight:700;font-size:17px;border:1px solid var(--line);transition:.15s;cursor:pointer}
+.btn.p{background:var(--acc);color:#fff;border-color:var(--acc)}
+.btn.p:hover{background:var(--acc2);transform:translateY(-2px)}
+.btn.s{background:var(--card);color:var(--ink)}
+.btn.s:hover{background:#fff;transform:translateY(-2px)}
 /* sections */
-section{padding:70px 0}
-section.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.num{color:var(--acc);font-weight:700;font-size:13px;letter-spacing:.12em}
-h2{font-size:30px;margin:4px 0 8px}
-.lead{color:var(--mut);max-width:700px;margin-bottom:28px}
-.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 1px 3px rgba(15,23,42,.05)}
-.card .tag{font-size:11px;letter-spacing:.12em;color:var(--acc);font-weight:700;text-transform:uppercase}
-.card h3{font-size:18px;margin:6px 0 8px}
-.card p,.card li{color:var(--mut);font-size:14.5px}
-.card ul{padding-left:18px}
-.formula{font-family:Cambria,Georgia,serif;font-size:19px;background:#f0f9ff;border-left:4px solid var(--acc);padding:10px 14px;border-radius:8px;margin:10px 0;color:var(--ink)}
-.stats{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-bottom:22px}
-.stat{background:var(--dark);color:#fff;border-radius:16px;padding:20px;text-align:center}
-.stat b{display:block;font-size:30px;color:#22d3ee;font-family:Cambria,Georgia,serif}
-.stat span{font-size:13px;color:#cbd5e1}
-table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:14.5px}
-th{background:var(--dark);color:#fff;text-align:left;padding:10px 14px}
+section{padding:44px 0}
+.box{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:34px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px}
+.card p,.card li{color:var(--mut);font-size:16px}
+.card ul{padding-left:20px}
+.formula{font-family:Cambria,Georgia,serif;font-size:20px;background:var(--soft);border-left:4px solid var(--acc);padding:10px 14px;border-radius:10px;margin:10px 0}
+.stats{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin:20px 0}
+.stat{background:var(--acc);color:#fff;border-radius:20px;padding:18px;text-align:center}
+.stat b{display:block;font-size:28px;font-family:"Playfair Display SC",Georgia,serif}
+.stat span{font-size:14px;opacity:.92}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:16px}
+th{background:var(--ink);color:#fff;text-align:left;padding:10px 14px;font-weight:600}
 td{padding:10px 14px;border-top:1px solid var(--line);color:var(--mut)}
-.steps{counter-reset:s}
-.steps .card{counter-increment:s}
-.steps .card::before{content:counter(s);display:inline-flex;width:30px;height:30px;border-radius:50%;background:var(--acc);color:#fff;align-items:center;justify-content:center;font-weight:700;margin-bottom:8px}
-.team{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
-.avatar{width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,#22d3ee,#0369a1);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px;margin-bottom:10px}
-.access{background:linear-gradient(135deg,#0b1f3a,#0c4a6e);color:#fff;border-radius:22px;padding:42px 32px;text-align:center}
-.access h2{color:#fff}
-.access p{color:#cbd5e1;margin:8px auto 24px;max-width:560px}
-.access .btns{justify-content:center}
-.refs li{margin:6px 0;color:var(--mut);font-size:14.5px}
-.scroll{max-height:340px;overflow:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+.scroll{max-height:340px;overflow:auto;border:1px solid var(--line);border-radius:14px;background:#fff}
 .scroll table{border:0;border-radius:0}
 .scroll th{position:sticky;top:0}
-.chartbox{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:16px;height:360px}
-.flow{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;overflow:auto;text-align:center;margin-bottom:22px}
-.note{font-size:13px;color:var(--mut);margin-top:8px}
-footer{text-align:center;padding:40px 20px;color:var(--mut);font-size:14px}
-footer h3{color:var(--ink);font-size:22px;margin-bottom:6px}
-@media(max-width:760px){.links a:not(.cta){display:none}.hero{padding:60px 0}}
+.chartbox{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px;margin-top:16px;height:360px}
+.flow{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;overflow:auto;text-align:center;margin-bottom:18px}
+.note{font-size:14px;color:var(--mut);margin-top:8px}
+.steps{counter-reset:s}
+.steps .card{counter-increment:s}
+.steps .card::before{content:counter(s);display:inline-flex;width:32px;height:32px;border-radius:50%;background:var(--acc);color:#fff;align-items:center;justify-content:center;font-weight:700;margin-bottom:8px}
+.team{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.avatar{width:56px;height:56px;border-radius:50%;background:var(--acc);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:22px;margin-bottom:10px}
+.refs li{margin:6px 0}
+footer{text-align:center;padding:50px 20px;color:var(--mut);font-size:15px}
+footer h2{margin-bottom:10px}
+@media(max-width:760px){.links a{font-size:15px;padding:8px 9px}.box{padding:22px}.hero{padding:44px 0 30px}}
 </style>
 </head>
 <body>
 
 <nav>
   <div class="wrap">
-    <div class="brand">Web Semikondukto<small>Material Physics &middot; UPI</small></div>
     <div class="links">
-      <a href="#beranda">Beranda</a><a href="#tentang">Tentang</a><a href="#metode">Metode</a>
-      <a href="#data">Data</a><a href="#panduan">Panduan</a><a href="#tim">Tim</a>
+      <a href="#beranda">Beranda</a><a href="#tentang">Tentang</a><a href="#data">Data</a><a href="#dataset">Dataset</a>
+      <a href="#pengolahan">Pengolahan &amp; Sumber Data</a><a href="#metode">Metode &amp; ML</a><a href="#visualisasi">Visualisasi</a>
+      <a href="#panduan">Panduan / Help</a><a href="#dokumentasi">Dokumentasi</a><a href="#tim">Tim</a>
       <a class="cta" href="aplikasi.html">Aplikasi</a>
+      <a class="out" href="https://github.com/dearizkyaulia16-netizen/web-semikondukto" target="_blank" rel="noopener">Keluar</a>
     </div>
   </div>
 </nav>
 
 <header class="hero" id="beranda">
   <div class="wrap">
-    <div class="eyebrow">Analisis Karakteristik Listrik Silikon Tipe-P</div>
+    <div class="label">Analisis Karakteristik Listrik Silikon Tipe-P</div>
     <h1>Web Semikondukto</h1>
     <p>Aplikasi web untuk mengunggah data suhu dan resistivitas semikondukto, menghitung konduktivitas, menampilkan grafik, lalu menganalisis dengan regresi linear dan Arrhenius untuk mendapatkan energi aktivasi.</p>
-    <div class="meta">Data: 9.901 titik pengukuran &middot; Python (Flask) &amp; JavaScript &middot; Kelas Fisika B, Universitas Pendidikan Indonesia</div>
+    <div class="meta">Data 9.901 titik &middot; Python (Flask) &amp; JavaScript &middot; Kelas Fisika B, Universitas Pendidikan Indonesia</div>
     <div class="btns">
       <a class="btn p" href="aplikasi.html">Buka Aplikasi</a>
       <a class="btn s" href="https://github.com/dearizkyaulia16-netizen/web-semikondukto" target="_blank" rel="noopener">Kode di GitHub</a>
@@ -106,50 +100,61 @@ footer h3{color:var(--ink);font-size:22px;margin-bottom:6px}
 </header>
 
 <section id="tentang">
-  <div class="wrap">
-    <div class="num">01 / TENTANG PROYEK</div>
+  <div class="wrap"><div class="box">
+    <div class="label">01 / Tentang Proyek</div>
     <h2>Apa yang dikerjakan aplikasi ini?</h2>
     <p class="lead">Bagaimana pengaruh temperatur terhadap resistivitas dan konduktivitas silikon tipe-p, dan berapa energi aktivasinya?</p>
     <div class="grid">
-      <div class="card"><div class="tag">Fungsi utama</div><h3>Pengolahan data</h3><p>Membaca file CSV/Excel, memvalidasi kolom, mengonversi satuan (&deg;C ke K, &Omega;&middot;cm ke &Omega;&middot;m) dan menghitung konduktivitas &sigma; = 1/&rho;.</p></div>
-      <div class="card"><div class="tag">Fungsi utama</div><h3>Visualisasi</h3><p>Tabel data, grafik hubungan suhu&ndash;resistivitas, serta animasi interaktif pada Wave Laboratory.</p></div>
-      <div class="card"><div class="tag">Fungsi utama</div><h3>Analisis lanjut</h3><p>Regresi linear dan Arrhenius, energi aktivasi, prediksi resistivitas, dan validasi terhadap nilai literatur.</p></div>
+      <div class="card"><div class="label">Fungsi utama</div><h3>Pengolahan data</h3><p>Membaca file CSV/Excel, memvalidasi kolom, mengonversi satuan (&deg;C ke K, &Omega;&middot;cm ke &Omega;&middot;m) dan menghitung konduktivitas &sigma; = 1/&rho;.</p></div>
+      <div class="card"><div class="label">Fungsi utama</div><h3>Visualisasi</h3><p>Tabel data, grafik hubungan suhu&ndash;resistivitas, serta animasi interaktif pada Wave Laboratory.</p></div>
+      <div class="card"><div class="label">Fungsi utama</div><h3>Analisis lanjut</h3><p>Regresi linear dan Arrhenius, energi aktivasi, prediksi resistivitas, dan validasi terhadap nilai literatur.</p></div>
     </div>
-  </div>
-</section>
-
-<section class="alt" id="metode">
-  <div class="wrap">
-    <div class="num">02 / METODE DAN LANDASAN TEORI</div>
-    <h2>Dua model regresi</h2>
-    <p class="lead">Resistivitas semikondukto turun saat suhu naik karena pembawa muatan bertambah. Dua model dibandingkan untuk melihat mana yang paling sesuai dengan data.</p>
-    <div class="grid">
-      <div class="card"><div class="tag">Konsep 01</div><h3>Regresi linear</h3><div class="formula">&rho; = a&middot;T + b</div><p>Garis lurus. Sederhana, tetapi kurang cocok karena bisa menghasilkan resistivitas negatif pada suhu tinggi.</p></div>
-      <div class="card"><div class="tag">Konsep 02</div><h3>Regresi Arrhenius</h3><div class="formula">ln &rho; = ln &rho;&#8320; + (Ea/k)(1/T)</div><p>Model fisis semikondukto. Kemiringan &times; k memberi energi aktivasi Ea, dengan k = 8,617&times;10<sup>&minus;5</sup> eV/K.</p></div>
-      <div class="card"><div class="tag">Konsep 03</div><h3>Validasi literatur</h3><p>Celah pita Si &asymp; 1,12 eV sehingga Ea intrinsik &asymp; Eg/2 = 0,56 eV. Hasil regresi dibandingkan dengan nilai ini.</p></div>
-    </div>
-    <div class="stats" style="margin-top:22px">
-      <div class="stat"><b>0,5705</b><span>R&sup2; model linear</span></div>
-      <div class="stat"><b>1,0000</b><span>R&sup2; model Arrhenius</span></div>
-      <div class="stat"><b>0,56 eV</b><span>Energi aktivasi</span></div>
-      <div class="stat"><b>0,0 %</b><span>Selisih terhadap literatur</span></div>
-    </div>
-  </div>
+  </div></div>
 </section>
 
 <section id="data">
-  <div class="wrap">
-    <div class="num">03 / INFORMASI DATA</div>
-    <h2>Dataset dan sumber data</h2>
-    <p class="lead">Berkas data_silikon_model.csv berisi 9.901 titik data dengan dua kolom wajib.</p>
+  <div class="wrap"><div class="box">
+    <div class="label">02 / Informasi Data</div>
+    <h2>Data Silikon Tipe-P</h2>
+    <div class="stats">
+      <div class="stat"><b>9.901</b><span>Titik data</span></div>
+      <div class="stat"><b>2</b><span>Kolom wajib</span></div>
+      <div class="stat"><b>CSV / XLSX</b><span>Format berkas</span></div>
+      <div class="stat"><b>Si tipe-p</b><span>Bahan</span></div>
+    </div>
     <table>
       <tr><th>Kolom</th><th>Keterangan</th></tr>
       <tr><td>Temperatur_C</td><td>Suhu dalam derajat Celsius</td></tr>
       <tr><td>Resistivitas_Ohm_cm</td><td>Resistivitas dalam &Omega;&middot;cm (harus &gt; 0)</td></tr>
     </table>
-    <div class="grid" style="margin-top:20px">
-      <div class="card"><div class="tag">Pengolahan</div><h3>Tahapan</h3><ul><li>Validasi format dan kolom</li><li>Konversi satuan</li><li>Hitung konduktivitas</li><li>Statistik dan grafik</li></ul></div>
-      <div class="card"><div class="tag">Referensi</div><h3>Sumber data</h3>
+  </div></div>
+</section>
+
+<section id="dataset">
+  <div class="wrap"><div class="box">
+    <div class="label">Dataset Referensi</div>
+    <h2>Contoh Data Silikon</h2>
+    <p class="lead">Silakan pilih format berkas sesuai kebutuhan. Format CSV dapat dibuka di Excel untuk melihat dan mengolah data, lalu diunggah ke aplikasi untuk dianalisis.</p>
+    <div class="btns" style="margin:0 0 26px">
+      <a class="btn p" href="dataset_silikon_p_type.csv" download>Unduh Dataset CSV (.csv)</a>
+      <a class="btn s" href="dataset_silikon_p_type.xlsx" download>Unduh Dataset Excel (.xlsx)</a>
+    </div>
+
+    <h3>Data yang digunakan</h3>
+    <div class="stats" id="dsStats"><div class="stat"><b>...</b><span>Memuat data</span></div></div>
+    <div class="scroll"><table><thead><tr><th>No</th><th>Temperatur (&deg;C)</th><th>Temperatur (K)</th><th>Resistivitas (&Omega;&middot;cm)</th><th>Konduktivitas (S/m)</th></tr></thead><tbody id="dsBody"></tbody></table></div>
+    <p class="note" id="dsNote">Menampilkan 50 baris pertama.</p>
+    <div class="chartbox"><canvas id="dsChart"></canvas></div>
+  </div></div>
+</section>
+
+<section id="pengolahan">
+  <div class="wrap"><div class="box">
+    <div class="label">03 / Pengolahan dan Sumber Data</div>
+    <h2>Tahapan dan referensi</h2>
+    <div class="grid">
+      <div class="card"><div class="label">Pengolahan</div><h3>Tahapan</h3><ul><li>Validasi format dan kolom</li><li>Konversi satuan (K, &Omega;&middot;m)</li><li>Hitung konduktivitas</li><li>Statistik dan grafik</li><li>Regresi dan validasi</li></ul></div>
+      <div class="card"><div class="label">Referensi</div><h3>Sumber data</h3>
         <ul class="refs">
           <li>Ioffe Institute, NSM Archive: Silicon (Si) band structure.</li>
           <li>CERN, General Characteristics of Silicon.</li>
@@ -157,107 +162,135 @@ footer h3{color:var(--ink);font-size:22px;margin-bottom:6px}
           <li>Pearson &amp; Bardeen (1949), Phys. Rev. 75, 865.</li>
         </ul></div>
     </div>
-
-    <h3 style="margin:34px 0 12px;font-size:22px">Data yang digunakan</h3>
-    <div class="stats" id="dsStats"><div class="stat"><b>...</b><span>Memuat data</span></div></div>
-    <div class="scroll"><table><thead><tr><th>No</th><th>Temperatur (&deg;C)</th><th>Temperatur (K)</th><th>Resistivitas (&Omega;&middot;cm)</th><th>Konduktivitas (S/m)</th></tr></thead><tbody id="dsBody"></tbody></table></div>
-    <p class="note" id="dsNote">Menampilkan 50 baris pertama.</p>
-    <div class="chartbox"><canvas id="dsChart"></canvas></div>
-    <p class="note"><a href="dataset_silikon_p_type.csv" download>Unduh dataset (CSV)</a></p>
-  </div>
+  </div></div>
 </section>
 
-<section class="alt" id="visualisasi">
-  <div class="wrap">
-    <div class="num">04 / VISUALISASI HASIL</div>
+<section id="metode">
+  <div class="wrap"><div class="box">
+    <div class="label">04 / Metode dan Analisis Lanjut</div>
+    <h2>Dua model regresi</h2>
+    <p class="lead">Resistivitas semikondukto turun saat suhu naik karena pembawa muatan bertambah. Dua model dibandingkan untuk melihat mana yang paling sesuai dengan data.</p>
+    <div class="grid">
+      <div class="card"><div class="label">Konsep 01</div><h3>Regresi linear</h3><div class="formula">&rho; = a&middot;T + b</div><p>Garis lurus. Sederhana, tetapi kurang cocok karena bisa menghasilkan resistivitas negatif pada suhu tinggi.</p></div>
+      <div class="card"><div class="label">Konsep 02</div><h3>Regresi Arrhenius</h3><div class="formula">ln &rho; = ln &rho;&#8320; + (Ea/k)(1/T)</div><p>Model fisis semikondukto. Kemiringan &times; k memberi energi aktivasi Ea, dengan k = 8,617&times;10<sup>&minus;5</sup> eV/K.</p></div>
+      <div class="card"><div class="label">Konsep 03</div><h3>Validasi literatur</h3><p>Celah pita Si &asymp; 1,12 eV sehingga Ea intrinsik &asymp; Eg/2 = 0,56 eV. Hasil regresi dibandingkan dengan nilai ini.</p></div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>0,5705</b><span>R&sup2; model linear</span></div>
+      <div class="stat"><b>1,0000</b><span>R&sup2; model Arrhenius</span></div>
+      <div class="stat"><b>0,56 eV</b><span>Energi aktivasi</span></div>
+      <div class="stat"><b>0,0 %</b><span>Selisih terhadap literatur</span></div>
+    </div>
+  </div></div>
+</section>
+
+<section id="visualisasi">
+  <div class="wrap"><div class="box">
+    <div class="label">05 / Visualisasi Hasil</div>
     <h2>Fitur di dalam aplikasi</h2>
     <div class="grid">
-      <div class="card"><div class="tag">Menu 01</div><h3>Electric Analyzer</h3><p>Unggah dataset dan lihat ringkasan statistik.</p></div>
-      <div class="card"><div class="tag">Menu 02</div><h3>Material Database</h3><p>Tabel data hasil konversi satuan.</p></div>
-      <div class="card"><div class="tag">Menu 03</div><h3>Wave Laboratory</h3><p>Grafik dan animasi, termasuk grafik regresi.</p></div>
+      <div class="card"><div class="label">Menu 01</div><h3>Electric Analyzer</h3><p>Unggah dataset dan lihat ringkasan statistik.</p></div>
+      <div class="card"><div class="label">Menu 02</div><h3>Material Database</h3><p>Tabel data hasil konversi satuan.</p></div>
+      <div class="card"><div class="label">Menu 03</div><h3>Wave Laboratory</h3><p>Grafik dan animasi, termasuk grafik regresi.</p></div>
     </div>
-  </div>
+  </div></div>
 </section>
 
 <section id="panduan">
-  <div class="wrap">
-    <div class="num">05 / PANDUAN PENGGUNAAN</div>
+  <div class="wrap"><div class="box">
+    <div class="label">06 / Panduan Penggunaan &middot; Help</div>
     <h2>Cara memakai</h2>
-    <div class="grid steps" style="margin-top:20px">
+    <div class="grid steps" style="margin-top:18px">
       <div class="card"><h3>Buka aplikasi</h3><p>Klik tombol Aplikasi lalu pilih Electric Analyzer.</p></div>
       <div class="card"><h3>Unggah dataset</h3><p>Pilih file CSV atau Excel dengan kolom yang sesuai.</p></div>
       <div class="card"><h3>Lihat grafik</h3><p>Buka Wave Laboratory untuk grafik dan analisis lanjut.</p></div>
       <div class="card"><h3>Prediksi suhu</h3><p>Isi suhu (&deg;C), klik Prediksi, baca hasil dan validasinya.</p></div>
     </div>
-  </div>
+  </div></div>
 </section>
 
-<section class="alt" id="dokumentasi">
-  <div class="wrap">
-    <div class="num">06 / DOKUMENTASI</div>
+<section id="dokumentasi">
+  <div class="wrap"><div class="box">
+    <div class="label">07 / Dokumentasi dan Kelengkapan Proyek</div>
     <h2>Flowchart sistem</h2>
-    <p class="lead">Alur kerja aplikasi dari unggah data sampai prediksi dan validasi.</p>
+
+    <h3>Flowchart 1 &ndash; Arsitektur dan alur pengguna</h3>
+    <p class="lead" style="margin-bottom:12px">Bagaimana pengguna, website, dan program Python saling terhubung.</p>
     <div class="flow"><pre class="mermaid">
 flowchart TD
-  A([Mulai]) --> B[Buka website dan unggah dataset]
+  A([Pengguna]) --> B[Buka website di GitHub Pages]
+  B --> C[Halaman utama]
+  C --> D[Klik tombol Aplikasi]
+  D --> E[Aplikasi Web Semikondukto]
+  E --> F[Dataset dimuat otomatis atau diunggah]
+  F --> G[JavaScript memproses data di browser]
+  G --> H[Tabel, grafik, dan regresi tampil]
+  E -.-> I[Opsional: Flask lokal web_app.py]
+  I -.-> J[analisis_ml.py menghitung regresi]
+  J -.-> K[Halaman /regresi dan /api/regresi]
+    </pre></div>
+
+    <h3 style="margin-top:26px">Flowchart 2 &ndash; Alur analisis data</h3>
+    <p class="lead" style="margin-bottom:12px">Dari unggah data sampai prediksi dan validasi.</p>
+    <div class="flow"><pre class="mermaid">
+flowchart TD
+  A([Mulai]) --> B[Unggah dataset]
   B --> C{Format dan kolom valid?}
   C -- Tidak --> X[Tampilkan pesan error] --> B
   C -- Ya --> D[Konversi suhu C ke K dan resistivitas ke Ohm.m]
   D --> E[Hitung konduktivitas dan statistik]
   E --> F[Regresi linear dan Arrhenius]
-  F --> G[Bandingkan R2 pilih model terbaik]
+  F --> G[Bandingkan R2 dan pilih model terbaik]
   G --> H[Prediksi resistivitas pada suhu input]
   H --> I[Validasi Ea dengan literatur]
   I --> J[Tampilkan grafik, tabel, dan interpretasi]
   J --> K([Selesai])
     </pre></div>
-    <h2 style="margin-top:34px">Informasi proyek</h2>
+
+    <h3 style="margin-top:26px">Informasi proyek</h3>
     <table>
       <tr><th style="width:30%">Item</th><th>Keterangan</th></tr>
       <tr><td>Mata kuliah</td><td>Material Physics (ALPRO UAS)</td></tr>
       <tr><td>Kelas</td><td>Fisika B, Universitas Pendidikan Indonesia</td></tr>
       <tr><td>Teknologi</td><td>HTML, CSS, JavaScript, Chart.js, Python, Flask, numpy, pandas</td></tr>
-      <tr><td>Flowchart dan kode</td><td><a href="https://github.com/dearizkyaulia16-netizen/web-semikondukto" target="_blank" rel="noopener">Lihat README di GitHub</a></td></tr>
+      <tr><td>Kode sumber</td><td><a href="https://github.com/dearizkyaulia16-netizen/web-semikondukto" target="_blank" rel="noopener">Lihat repository GitHub</a></td></tr>
     </table>
-  </div>
+  </div></div>
 </section>
 
 <section id="tim">
-  <div class="wrap">
-    <div class="num">07 / TIM</div>
+  <div class="wrap"><div class="box">
+    <div class="label">08 / Tim</div>
     <h2>Anggota kelompok</h2>
-    <div class="team" style="margin-top:20px">
+    <div class="team" style="margin-top:18px">
       <div class="card"><div class="avatar">D</div><h3>Dea Rizky Aulia</h3><p>NIM 2607047</p></div>
       <div class="card"><div class="avatar">S</div><h3>Shella Putri Nur Aini</h3><p>NIM 2603242</p></div>
     </div>
-  </div>
+  </div></div>
 </section>
 
-<section class="alt" id="aplikasi">
-  <div class="wrap">
-    <div class="access">
-      <div class="num" style="color:#67e8f9">08 / AKSES PROGRAM</div>
-      <h2>Siap mencoba?</h2>
-      <p>Masuk langsung ke aplikasi Web Semikondukto, atau lihat kode sumbernya di GitHub.</p>
-      <div class="btns">
-        <a class="btn p" href="aplikasi.html">Buka Aplikasi</a>
-        <a class="btn s" href="https://github.com/dearizkyaulia16-netizen/web-semikondukto" target="_blank" rel="noopener">Kode Sumber</a>
-      </div>
+<section id="aplikasi">
+  <div class="wrap"><div class="box" style="text-align:center">
+    <div class="label">09 / Akses Program</div>
+    <h2>Siap mencoba?</h2>
+    <p class="lead" style="margin:0 auto 6px">Masuk langsung ke aplikasi Web Semikondukto, atau lihat kode sumbernya di GitHub.</p>
+    <div class="btns" style="justify-content:center">
+      <a class="btn p" href="aplikasi.html">Buka Aplikasi</a>
+      <a class="btn s" href="https://github.com/dearizkyaulia16-netizen/web-semikondukto" target="_blank" rel="noopener">Kode Sumber</a>
     </div>
-  </div>
+  </div></div>
 </section>
 
 <footer>
-  <h3>Terima kasih</h3>
-  <a class="btn o" href="#beranda">Kembali ke Beranda</a>
+  <h2>Terima kasih</h2>
+  <a class="btn s" href="#beranda">Kembali ke Beranda</a>
   <p style="margin-top:18px">Web Semikondukto &middot; Material Physics &middot; UPI</p>
 </footer>
-
 
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script>
-try{mermaid.initialize({startOnLoad:true,theme:'neutral'});}catch(e){}
+try{mermaid.initialize({startOnLoad:true,theme:'base',themeVariables:{primaryColor:'#f9d3d8',primaryBorderColor:'#b85f77',primaryTextColor:'#1f2b47',lineColor:'#9a4a62',fontFamily:'Fira Sans, sans-serif'}});}catch(e){}
 (function(){
   var CSV='dataset_silikon_p_type.csv';
   function f(n,d){return Number(n).toLocaleString('id-ID',{maximumFractionDigits:d});}
@@ -291,7 +324,7 @@ try{mermaid.initialize({startOnLoad:true,theme:'neutral'});}catch(e){}
     var step=Math.max(1,Math.floor(rows.length/1500)),pts=[];
     for(var k=0;k<rows.length;k+=step)pts.push({x:rows[k][0],y:rows[k][1]});
     try{new Chart(document.getElementById('dsChart'),{type:'scatter',
-      data:{datasets:[{label:'Resistivitas vs Temperatur',data:pts,pointRadius:2,backgroundColor:'#0891b2'}]},
+      data:{datasets:[{label:'Resistivitas vs Temperatur',data:pts,pointRadius:2,backgroundColor:'#b85f77'}]},
       options:{maintainAspectRatio:false,scales:{x:{title:{display:true,text:'Temperatur (\u00B0C)'}},y:{title:{display:true,text:'Resistivitas (\u03A9\u00B7cm)'}}}}});}catch(e){}
   }).catch(function(){
     document.getElementById('dsStats').innerHTML='<div class="card" style="grid-column:1/-1"><p>Dataset belum bisa dimuat. Pastikan file <b>dataset_silikon_p_type.csv</b> sudah diunggah ke repository GitHub (satu folder dengan index.html).</p></div>';
