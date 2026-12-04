@@ -68,6 +68,16 @@ td{padding:10px 14px;border-top:1px solid var(--line);color:var(--mut)}
 .team{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
 .avatar{width:56px;height:56px;border-radius:50%;background:var(--acc);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:22px;margin-bottom:10px}
 .refs li{margin:6px 0}
+.compare{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin-top:14px}
+.compare .card{border-top:6px solid var(--acc)}
+.compare .card.before{border-top-color:#64748b}
+.badge{display:inline-block;font-family:"Fira Mono",monospace;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:4px 12px;border-radius:999px;color:#fff;background:var(--acc)}
+.card.before .badge{background:#64748b}
+.compare ul{margin-top:10px}
+.compare li{margin:5px 0}
+figure{margin-top:14px}
+figure img{width:100%;border-radius:14px;border:1px solid var(--line);display:block}
+figcaption{font-size:14px;color:var(--mut);margin-top:6px}
 footer{text-align:center;padding:50px 20px;color:var(--mut);font-size:15px}
 footer h2{margin-bottom:10px}
 @media(max-width:760px){.links a{font-size:15px;padding:8px 9px}.box{padding:22px}.hero{padding:44px 0 30px}}
@@ -95,6 +105,7 @@ footer h2{margin-bottom:10px}
     <div class="meta">Data 9.901 titik &middot; Python (Flask) &amp; JavaScript &middot; Kelas Fisika B, Universitas Pendidikan Indonesia</div>
     <div class="btns">
       <a class="btn p" href="aplikasi.html">Buka Aplikasi</a>
+      <a class="btn s" href="https://github.com/dearizkyaulia16-netizen/web-semikondukto/releases/latest" target="_blank" rel="noopener">GUI Desktop</a>
       <a class="btn s" href="https://github.com/dearizkyaulia16-netizen/web-semikondukto" target="_blank" rel="noopener">Kode di GitHub</a>
       <a class="btn s" href="#tentang">Lihat Informasi Proyek</a>
     </div>
@@ -269,6 +280,52 @@ flowchart TD
   J --> K([Selesai])
     </pre></div>
 
+    <h2 style="margin-top:40px">Proses pengembangan aplikasi</h2>
+    <p class="lead" style="margin-bottom:6px">Perbandingan aplikasi sebelum dan sesudah tahap konsultasi.</p>
+    <div class="compare">
+      <div class="card before">
+        <span class="badge">Sebelum konsultasi</span>
+        <h3>Dashboard Flask lokal</h3>
+        <ul>
+          <li>Berjalan hanya di komputer sendiri (127.0.0.1:5000/analisis).</li>
+          <li>Tema gelap &ldquo;Semiconductor Dashboard&rdquo;.</li>
+          <li>Dataset contoh hanya 11 titik suhu.</li>
+          <li>Hanya menampilkan statistik resistivitas: jumlah data, rata-rata, minimum, maksimum, dan unggah CSV.</li>
+          <li>Belum ada regresi, machine learning, validasi literatur, dan prediksi.</li>
+          <li>Belum ada flowchart, sumber data, dan dokumentasi.</li>
+        </ul>
+        <figure>
+          <img src="sebelum-konsultasi.png" alt="Tampilan sebelum konsultasi" onerror="this.parentNode.style.display='none'">
+          <figcaption>Tampilan sebelum konsultasi.</figcaption>
+        </figure>
+      </div>
+      <div class="card">
+        <span class="badge">Sesudah konsultasi</span>
+        <h3>Website lengkap di GitHub Pages</h3>
+        <ul>
+          <li>Dapat dibuka siapa saja lewat link, dengan halaman utama dan aplikasi.</li>
+          <li>Dataset 9.901 titik yang tampil otomatis di halaman.</li>
+          <li>Konversi satuan, konduktivitas, tabel, grafik, dan animasi.</li>
+          <li>Machine learning regresi linear dan Arrhenius dengan data latih dan data uji.</li>
+          <li>Energi aktivasi divalidasi dengan literatur, plus prediksi resistivitas.</li>
+          <li>Dilengkapi 2 flowchart, sumber data, README, dan GUI desktop yang dapat diunduh.</li>
+        </ul>
+        <figure>
+          <img src="sesudah-konsultasi.png" alt="Tampilan sesudah konsultasi" onerror="this.parentNode.style.display='none'">
+          <figcaption>Tampilan sesudah konsultasi.</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <table style="margin-top:18px">
+      <tr><th style="width:28%">Aspek</th><th>Sebelum konsultasi</th><th>Sesudah konsultasi</th></tr>
+      <tr><td>Platform</td><td>Flask lokal</td><td>GitHub Pages + Flask lokal</td></tr>
+      <tr><td>Jumlah data</td><td>11 titik</td><td>9.901 titik</td></tr>
+      <tr><td>Analisis</td><td>Statistik dasar</td><td>Regresi linear, Arrhenius, evaluasi data uji</td></tr>
+      <tr><td>Validasi</td><td>Belum ada</td><td>Ea dibandingkan literatur (Eg/2 = 0,56 eV)</td></tr>
+      <tr><td>Dokumentasi</td><td>Belum ada</td><td>Flowchart, README, sumber data</td></tr>
+    </table>
+
     <h3 style="margin-top:26px">Informasi proyek</h3>
     <table>
       <tr><th style="width:30%">Item</th><th>Keterangan</th></tr>
@@ -298,8 +355,10 @@ flowchart TD
     <p class="lead" style="margin:0 auto 6px">Masuk langsung ke aplikasi Web Semikondukto, atau lihat kode sumbernya di GitHub.</p>
     <div class="btns" style="justify-content:center">
       <a class="btn p" href="aplikasi.html">Buka Aplikasi</a>
+      <a class="btn s" href="https://github.com/dearizkyaulia16-netizen/web-semikondukto/releases/latest" target="_blank" rel="noopener">Unduh GUI Desktop</a>
       <a class="btn s" href="https://github.com/dearizkyaulia16-netizen/web-semikondukto" target="_blank" rel="noopener">Kode Sumber</a>
     </div>
+    <p style="margin-top:16px;color:var(--mut);font-size:15px">GUI Desktop dijalankan di komputer tanpa browser. Unduh berkas rilis terbaru pada halaman GitHub Releases.</p>
   </div></div>
 </section>
 
