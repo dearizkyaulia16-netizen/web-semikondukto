@@ -1874,6 +1874,22 @@ window.addEventListener('load', function () {
     .then(function (blob) {
       var input = document.getElementById('datasetFile');
       if (!input) return;
+
+      // Selama dataset dimuat otomatis, jangan loncat ke Wave Laboratory
+      var aslinya = window.openSemilabWindow;
+      var menahan = true;
+      if (typeof aslinya === 'function') {
+        window.openSemilabWindow = function () {
+          if (menahan) return;
+          return aslinya.apply(this, arguments);
+        };
+      }
+      var cek = setInterval(function () {
+        var st = document.getElementById('analysisStatus');
+        if (st && st.textContent.indexOf('berhasil') > -1) { menahan = false; clearInterval(cek); }
+      }, 200);
+      setTimeout(function () { menahan = false; clearInterval(cek); }, 15000);
+
       var dt = new DataTransfer();
       dt.items.add(new File([blob], 'dataset_silikon_p_type.csv', { type: 'text/csv' }));
       input.files = dt.files;
